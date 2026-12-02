@@ -1,0 +1,14 @@
+{
+  "label": "15-yaml-initial-audit",
+  "started_at": "2026-12-02T05:39:55.368443+00:00",
+  "finished_at": "2026-12-02T05:39:55.570782+00:00",
+  "argv": [
+    "python",
+    "tenzu-back/course/scripts/validate_docs.py"
+  ],
+  "cwd": "/workspace/scratch/b6461dd58e67",
+  "head": "97e8d271e4787b156a30fd674a5b1052c57a1d7e",
+  "git_status": "?? REFACTOR-SCOPE.md\n?? course/\n?? docs/\n?? src/tests/auth/test_response_contracts.py\n",
+  "exit_code": 1,
+  "log_sha256": "c40f5238cc846aa8725875d5770edf821885a71f423d840d9c312765e7911f65"
+}

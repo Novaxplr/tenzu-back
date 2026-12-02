@@ -1,0 +1,65 @@
+schema_version: '1.0'
+artifact: data_flow
+artifact_id: scope:auth-response/data-flow
+scope:
+  id: scope:auth-response
+  kind: domain
+  source: auth-response
+  docs_path: docs/agent/api/scopes/by-domain/auth-response
+status: partial
+evidence_mode: mixed
+last_validated: '2026-12-02T05:43:50.895316+00:00'
+owners:
+  primary: null
+  source_of_truth: true
+depends_on:
+  artifacts: []
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:data-flow-source
+  kind: source
+  path: src/auth/api/__init__.py
+  symbol: null
+  command: null
+  observation: Source inspected
+  confidence: high
+unknowns:
+- Student review and teacher acceptance are pending.
+flows:
+- id: flow:social-signup
+  trigger: POST /auth/provider/continue_signup
+  inputs:
+  - socialSessionKey
+  - terms flags
+  steps:
+  - order: 1
+    component_ref: component:auth-api
+    action: Load session and pending signup; return 404 when absent
+  - order: 2
+    component_ref: component:auth-api
+    action: Clear pending signup, merge terms and call allauth process_signup
+  - order: 3
+    component_ref: component:auth-api
+    action: Keep ImmediateHttpResponse and 424/ValueError mapping
+  - order: 4
+    component_ref: component:auth-service
+    action: Call serialize_social_signup_response to translate query according to contract:social-signup-response
+  outputs:
+  - TokenObtainPairOutputSchema or AuthSocialSignupError
+  error_states:
+  - 404 missing pending signup
+  - 424 upstream server error
+  - ValueError unexpected response type
+  - ValidationError malformed redirect query
+  trust_boundaries:
+  - allauth response URL to allowlisted output schemas
+  sensitive_data:
+  - access/refresh token
+  - social session key
+  - email
+  risk_refs:
+  - risk:query-drift
+  - risk:field-leak
+  degradation_notes: No new fallback or silent validation recovery
+  recovery_notes: No changes to upstream retry/recovery policies

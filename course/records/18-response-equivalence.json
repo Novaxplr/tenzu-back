@@ -1,0 +1,16 @@
+{
+  "label": "18-response-equivalence",
+  "started_at": "2026-12-02T05:41:15.313128+00:00",
+  "finished_at": "2026-12-02T05:41:15.366823+00:00",
+  "argv": [
+    "python",
+    "tenzu-back/course/scripts/compare_responses.py",
+    "tenzu-back/course/records/before.jsonl",
+    "tenzu-back/course/records/after.jsonl"
+  ],
+  "cwd": "/workspace/scratch/b6461dd58e67",
+  "head": "7b64738e95ee4142b884acc1396a5a87bd381d6b",
+  "git_status": " M src/auth/api/__init__.py\n M src/auth/services/__init__.py\n?? course/records/17-refactor-contracts.json\n?? course/records/after.jsonl\n?? course/records/refactor-coverage.json\n?? course/records/refactor-junit.xml\n",
+  "exit_code": 0,
+  "log_sha256": "72cec315205d23ae0e4935fbaf5972b1e9de229bc3687d5873e160ed9ef48c02"
+}

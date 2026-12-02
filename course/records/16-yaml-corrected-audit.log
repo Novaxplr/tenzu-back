@@ -1,0 +1,19 @@
+START 2026-12-02T05:39:56.042555+00:00
+HEAD 97e8d271e4787b156a30fd674a5b1052c57a1d7e
+CWD /workspace/scratch/b6461dd58e67
+ARGV ["python", "tenzu-back/course/scripts/validate_docs.py"]
+{
+  "verdict": "pass_with_warnings",
+  "artifact_count": 15,
+  "ids": 70,
+  "checked_refs": 82,
+  "checked_evidence": 15,
+  "errors": [],
+  "warnings": [
+    "Semantic evidence and whole-repository coverage require reviewer judgment.",
+    "Live OAuth/database integration remains separate from in-process contracts."
+  ]
+}
+
+END 2026-12-02T05:39:56.228474+00:00
+EXIT_CODE 0

@@ -1,0 +1,22 @@
+Script started on 2026-12-02 13:31:24+08:00 [COMMAND="npm install -g @mariozechner/pi-coding-agent && pi install npm:pi-agent-codebase-workflows" <not executed on terminal>]
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn deprecated @mariozechner/pi-coding-agent@0.73.1: please use @earendil-works/pi-coding-agent instead going forward
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+npm warn deprecated @mariozechner/pi-agent-core@0.73.1: please use @earendil-works/pi-agent-core instead going forward
+npm warn deprecated @mariozechner/pi-tui@0.73.1: please use @earendil-works/pi-tui instead going forward
+npm warn deprecated @mariozechner/pi-ai@0.73.1: please use @earendil-works/pi-ai instead going forward
+
+added 188 packages in 26s
+npm warn install-scripts 3 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   @google/genai@1.52.0 (preinstall: echo 'preinstall: no-op')
+npm warn install-scripts   protobufjs@7.6.6 (postinstall: node scripts/postinstall)
+npm warn install-scripts   koffi@2.16.4 (install: node src/cnoke/cnoke.js -P . -D src/koffi --prebuild)
+npm warn install-scripts
+npm warn install-scripts Run `npm install -g --allow-scripts=@google/genai,protobufjs,koffi` to allow these scripts once, or `npm config set allow-scripts=@google/genai,protobufjs,koffi --location=user` to allow them for all global installs.
+Installing npm:pi-agent-codebase-workflows...
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+added 1 package in 5s
+Installed npm:pi-agent-codebase-workflows
+
+Script done on 2026-12-02 13:31:56+08:00 [COMMAND_EXIT_CODE="0"]

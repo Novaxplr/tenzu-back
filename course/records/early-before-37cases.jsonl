@@ -1,0 +1,21 @@
+{"case": "test_auth_config_exact_http_contract[empty]", "json": {"data": {"socialaccount": {"providers": []}}}, "status": 200}
+{"case": "test_auth_config_exact_http_contract[default-null]", "json": {"data": {"socialaccount": {"providers": [{"clientId": null, "id": "dummy", "name": "Dummy"}]}}}, "status": 200}
+{"case": "test_auth_config_exact_http_contract[snake-case]", "json": {"data": {"socialaccount": {"providers": [{"clientId": "public-id", "id": "a", "name": "A"}]}}}, "status": 200}
+{"case": "test_auth_config_exact_http_contract[camel-case]", "json": {"data": {"socialaccount": {"providers": [{"clientId": "camel-id", "id": "a", "name": "A"}]}}}, "status": 200}
+{"case": "test_auth_config_exact_http_contract[order]", "json": {"data": {"socialaccount": {"providers": [{"clientId": null, "id": "z", "name": "Z"}, {"clientId": null, "id": "a", "name": "A"}]}}}, "status": 200}
+{"case": "test_auth_config_exact_http_contract[alias-priority]", "json": {"data": {"socialaccount": {"providers": [{"clientId": "camel", "id": "a", "name": "A"}]}}}, "status": 200}
+{"case": "test_auth_config_exact_http_contract[no-secrets]", "json": {"data": {"socialaccount": {"providers": [{"clientId": null, "id": "a", "name": "A"}]}}}, "status": 200}
+{"case": "test_continue_signup_token_exact_http_contract[token]", "json": {"access": "a", "refresh": "r", "username": "user"}, "status": 200}
+{"case": "test_continue_signup_token_exact_http_contract[first-duplicate]", "json": {"access": "first", "refresh": "r", "username": "user"}, "status": 200}
+{"case": "test_continue_signup_token_exact_http_contract[blank-dropped]", "json": {"access": "nonempty", "refresh": "r", "username": "user"}, "status": 200}
+{"case": "test_continue_signup_token_exact_http_contract[decoding]", "json": {"access": "a+b", "refresh": "r/1", "username": "A B"}, "status": 200}
+{"case": "test_continue_signup_token_exact_http_contract[token-whitelist]", "json": {"access": "a", "refresh": "r", "username": "user"}, "status": 200}
+{"case": "test_continue_signup_token_exact_http_contract[access-priority]", "json": {"access": "a", "refresh": "r", "username": "user"}, "status": 200}
+{"case": "test_continue_signup_error_exact_http_contract[error-null]", "json": {"email": null, "error": "unverified", "errorProcess": "login", "socialSessionKey": null}, "status": 200}
+{"case": "test_continue_signup_error_exact_http_contract[session-camel]", "json": {"email": null, "error": "missing_terms_acceptance", "errorProcess": "login", "socialSessionKey": "s"}, "status": 200}
+{"case": "test_continue_signup_error_exact_http_contract[error-camel]", "json": {"email": "a@example.com", "error": "unverified", "errorProcess": "login", "socialSessionKey": null}, "status": 200}
+{"case": "test_continue_signup_error_exact_http_contract[session-snake]", "json": {"email": null, "error": "unverified", "errorProcess": "login", "socialSessionKey": "snake"}, "status": 200}
+{"case": "test_continue_signup_error_exact_http_contract[error-first-blank]", "json": {"email": null, "error": "first", "errorProcess": "login", "socialSessionKey": null}, "status": 200}
+{"case": "test_continue_signup_error_exact_http_contract[error-whitelist]", "json": {"email": null, "error": "unverified", "errorProcess": "login", "socialSessionKey": null}, "status": 200}
+{"case": "test_continue_signup_immediate_redirect", "json": {"email": null, "error": "unverified", "errorProcess": "login", "socialSessionKey": null}, "status": 200}
+{"case": "test_continue_signup_no_pending_returns_404", "json": {"error": {"code": "not-found", "detail": "not-found-error", "msg": "No pending social login found"}}, "status": 404}

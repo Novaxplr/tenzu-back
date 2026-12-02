@@ -1,0 +1,17 @@
+{
+  "label": "19-scoped-lint",
+  "started_at": "2026-12-02T05:41:15.418054+00:00",
+  "finished_at": "2026-12-02T05:41:15.445060+00:00",
+  "argv": [
+    "ruff",
+    "check",
+    "tenzu-back/src/auth/api/__init__.py",
+    "tenzu-back/src/auth/services/__init__.py",
+    "tenzu-back/src/tests/auth/test_response_contracts.py"
+  ],
+  "cwd": "/workspace/scratch/b6461dd58e67",
+  "head": "7b64738e95ee4142b884acc1396a5a87bd381d6b",
+  "git_status": " M src/auth/api/__init__.py\n M src/auth/services/__init__.py\n?? course/records/17-refactor-contracts.json\n?? course/records/18-response-equivalence.json\n?? course/records/after.jsonl\n?? course/records/refactor-coverage.json\n?? course/records/refactor-junit.xml\n",
+  "exit_code": 1,
+  "log_sha256": "09095ce030b4c59e0cac112bdb810d0b3f42d6cb79a77204c31d2810aabe9b7c"
+}

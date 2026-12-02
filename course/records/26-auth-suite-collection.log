@@ -1,0 +1,81 @@
+START 2026-12-02T05:43:51.250483+00:00
+HEAD c7d9e733ba7a35af03022a1abec785d254910650
+CWD /workspace/scratch/b6461dd58e67
+ARGV ["bash", "tenzu-back/course/scripts/run_tests.sh", "tests/auth", "--collect-only", "-q"]
+tests/auth/test_api.py::test_auth_config
+tests/auth/test_api.py::test_redirect_to_provider_provider_not_found
+tests/auth/test_api.py::test_redirect_to_provider_invalid_data
+tests/auth/test_api.py::test_redirect_to_provider_ok_signup
+tests/auth/test_api.py::test_redirect_to_provider_ok_login
+tests/auth/test_api.py::test_redirect_to_provider_ok_invitation
+tests/auth/test_api.py::test_redirect_to_provider_untrusted
+tests/auth/test_api.py::test_redirect_to_provider_check_email_domain
+tests/auth/test_api.py::test_redirect_to_provider_cancelled
+tests/auth/test_api.py::test_redirect_to_provider_unverified
+tests/auth/test_api.py::test_redirect_to_provider_missing_terms_acceptance
+tests/auth/test_api.py::test_continue_signup_to_provider_invalid
+tests/auth/test_api.py::test_continue_signup_to_provider_notfound
+tests/auth/test_api.py::test_continue_signup_to_provider_ok
+tests/auth/test_api.py::test_continue_signup_to_provider_unverified
+tests/auth/test_api.py::test_continue_signup_to_provider_untrusted
+tests/auth/test_api_auth.py::test_authenticate_success_without_token
+tests/auth/test_api_auth.py::test_authenticate_success_with_token
+tests/auth/test_api_auth.py::test_authenticate_error_invalid_token
+tests/auth/test_api_auth.py::test_authenticate_error_invalid_user
+tests/auth/test_backends.py::TestEmailOrUsernameModelBackend::test_it_should_return_the_correct_values
+tests/auth/test_adapters.py::TestSocialAccountAdapter::test_is_verified
+tests/auth/test_adapters.py::TestSocialAccountAdapter::test_get_language
+tests/auth/test_adapters.py::TestSocialAccountAdapter::test_populate_user
+tests/auth/test_response_contracts.py::test_auth_config_exact_http_contract[empty]
+tests/auth/test_response_contracts.py::test_auth_config_exact_http_contract[default-null]
+tests/auth/test_response_contracts.py::test_auth_config_exact_http_contract[snake-case]
+tests/auth/test_response_contracts.py::test_auth_config_exact_http_contract[camel-case]
+tests/auth/test_response_contracts.py::test_auth_config_exact_http_contract[order]
+tests/auth/test_response_contracts.py::test_auth_config_exact_http_contract[alias-priority]
+tests/auth/test_response_contracts.py::test_auth_config_exact_http_contract[no-secrets]
+tests/auth/test_response_contracts.py::test_auth_config_rejects_invalid_upstream_payload[raw0]
+tests/auth/test_response_contracts.py::test_auth_config_rejects_invalid_upstream_payload[raw1]
+tests/auth/test_response_contracts.py::test_auth_config_rejects_invalid_upstream_payload[raw2]
+tests/auth/test_response_contracts.py::test_auth_config_rejects_invalid_upstream_payload[raw3]
+tests/auth/test_response_contracts.py::test_auth_config_rejects_invalid_upstream_payload[raw4]
+tests/auth/test_response_contracts.py::test_auth_config_rejects_invalid_upstream_payload[raw5]
+tests/auth/test_response_contracts.py::test_auth_config_rejects_invalid_upstream_payload[raw6]
+tests/auth/test_response_contracts.py::test_auth_config_rejects_invalid_upstream_payload[raw7]
+tests/auth/test_response_contracts.py::test_continue_signup_token_exact_http_contract[token]
+tests/auth/test_response_contracts.py::test_continue_signup_token_exact_http_contract[first-duplicate]
+tests/auth/test_response_contracts.py::test_continue_signup_token_exact_http_contract[blank-dropped]
+tests/auth/test_response_contracts.py::test_continue_signup_token_exact_http_contract[decoding]
+tests/auth/test_response_contracts.py::test_continue_signup_token_exact_http_contract[token-whitelist]
+tests/auth/test_response_contracts.py::test_continue_signup_token_exact_http_contract[access-priority]
+tests/auth/test_response_contracts.py::test_continue_signup_error_exact_http_contract[error-null]
+tests/auth/test_response_contracts.py::test_continue_signup_error_exact_http_contract[session-camel]
+tests/auth/test_response_contracts.py::test_continue_signup_error_exact_http_contract[error-camel]
+tests/auth/test_response_contracts.py::test_continue_signup_error_exact_http_contract[session-snake]
+tests/auth/test_response_contracts.py::test_continue_signup_error_exact_http_contract[error-first-blank]
+tests/auth/test_response_contracts.py::test_continue_signup_error_exact_http_contract[error-whitelist]
+tests/auth/test_response_contracts.py::test_continue_signup_immediate_redirect
+tests/auth/test_response_contracts.py::test_continue_signup_invalid_response_is_not_silently_accepted[]
+tests/auth/test_response_contracts.py::test_continue_signup_invalid_response_is_not_silently_accepted[access=a]
+tests/auth/test_response_contracts.py::test_continue_signup_invalid_response_is_not_silently_accepted[access=&refresh=r&username=user]
+tests/auth/test_response_contracts.py::test_continue_signup_invalid_response_is_not_silently_accepted[error=unverified]
+tests/auth/test_response_contracts.py::test_continue_signup_invalid_response_is_not_silently_accepted[access=a&error=unverified&error_process=login]
+tests/auth/test_response_contracts.py::test_continue_signup_no_pending_returns_404
+tests/auth/test_response_contracts.py::test_continue_signup_server_error_returns_424
+tests/auth/test_response_contracts.py::test_continue_signup_unexpected_response_still_raises
+tests/auth/test_response_contracts.py::test_signup_error_exact_fields_from_object
+tests/auth/test_response_contracts.py::test_continue_signup_preserves_terms_and_session_side_effects[False-False-False]
+tests/auth/test_response_contracts.py::test_continue_signup_preserves_terms_and_session_side_effects[True-False-False]
+tests/auth/test_response_contracts.py::test_continue_signup_preserves_terms_and_session_side_effects[False-True-False]
+tests/auth/test_response_contracts.py::test_continue_signup_preserves_terms_and_session_side_effects[True-True-True]
+tests/auth/test_settings.py::test_default
+tests/auth/test_settings.py::test_connection_options
+tests/auth/test_settings.py::test_user_dn_template
+tests/auth/test_settings.py::test_user_search
+tests/auth/test_settings.py::test_group_search
+tests/auth/test_settings.py::test_group_type
+tests/auth/test_settings.py::test_user_attr_map
+
+72 tests collected in 0.07s
+
+END 2026-12-02T05:43:54.021250+00:00
+EXIT_CODE 0

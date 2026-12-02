@@ -1,0 +1,42 @@
+<!doctype html><meta charset="utf-8"><title>改动生产代码之前的测试基线</title><style>body{margin:0;padding:30px;background:#f5f6f8;color:#132238;font:16px "Noto Sans CJK SC",sans-serif}h1{margin:0 0 10px;font-size:25px}p{margin:8px 0;font-size:13px}.notice{padding:10px 14px;background:#fff2cf;border-left:4px solid #bf8500}pre{background:white;border:1px solid #ccd4dc;padding:16px;font:12.5px/1.45 "Noto Sans Mono CJK SC",monospace;white-space:pre-wrap;overflow-wrap:anywhere}a{color:#145b92}.hash{font-size:11px;color:#526272}li{margin:12px}</style><h1>改动生产代码之前的测试基线</h1><p class="notice">真实保存日志的浏览器查看页。此截图不是终端实时会话；原始命令、时间、退出码与完整日志均保存在交付包。</p><p>源文件：tenzu-back/course/records/14-baseline-final.log</p><p class="hash">原始字节 SHA-256：8024e0583a5ed5ba33a69f6828aa4b7dc588b5b2bbe940cd9c62cea3fb2e5b71</p><pre>START 2026-12-02T05:39:31.546895+00:00
+HEAD 97e8d271e4787b156a30fd674a5b1052c57a1d7e
+CWD /workspace/scratch/b6461dd58e67
+ARGV [&quot;bash&quot;, &quot;tenzu-back/course/scripts/run_tests.sh&quot;, &quot;tests/auth/test_response_contracts.py&quot;, &quot;--cov=auth&quot;, &quot;--cov-branch&quot;, &quot;--cov-report=term-missing&quot;, &quot;--cov-report=json:../course/records/baseline-coverage.json&quot;, &quot;--junitxml=../course/records/baseline-final-junit.xml&quot;]
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.1.1, pluggy-1.6.0
+django: version: 6.1.2, settings: tests.settings_test (from option)
+rootdir: /workspace/scratch/b6461dd58e67/tenzu-back/src
+configfile: pytest.ini
+plugins: django-4.14.0, rerunfailures-16.7, cov-7.1.0, xdist-3.8.0, Faker-40.43.0, anyio-4.15.1, asyncio-1.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 41 items
+
+tests/auth/test_response_contracts.py .................................. [ 82%]
+.......                                                                  [100%]
+
+- generated xml file: /workspace/scratch/b6461dd58e67/tenzu-back/course/records/baseline-final-junit.xml -
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.10-final-0 _______________
+
+Name                                Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------------------
+auth/adapters.py                       89     89     20      0     0%   18-198
+auth/api/__init__.py                   60      7      8      0    90%   103-104, 181-185
+auth/api/validators.py                 22      4      2      0    75%   42-45
+auth/backends.py                       29     29     12      0     0%   19-65
+auth/decorators.py                     13      3      2      1    73%   29-31
+auth/providers/gitlab/provider.py      17     17      4      0     0%   19-50
+auth/providers/gitlab/urls.py           3      3      0      0     0%   19-23
+auth/providers/gitlab/views.py         39     39     10      0     0%   19-97
+auth/serializers.py                     8      0      0      0   100%
+auth/services/__init__.py              18      6      2      0    60%   35-44
+-------------------------------------------------------------------------------
+TOTAL                                 298    197     60      1    31%
+
+3 empty files skipped.
+Coverage JSON written to file ../course/records/baseline-coverage.json
+============================== 41 passed in 0.50s ==============================
+
+END 2026-12-02T05:39:34.900571+00:00
+EXIT_CODE 0
+</pre><p><a href="index.html">返回证据索引</a></p>

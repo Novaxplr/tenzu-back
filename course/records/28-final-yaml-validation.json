@@ -1,0 +1,14 @@
+{
+  "label": "28-final-yaml-validation",
+  "started_at": "2026-12-02T05:51:16.154772+00:00",
+  "finished_at": "2026-12-02T05:51:16.360185+00:00",
+  "argv": [
+    "python",
+    "tenzu-back/course/scripts/validate_docs.py"
+  ],
+  "cwd": "/workspace/scratch/b6461dd58e67",
+  "head": "809b6780a108ff801d1ddb26702c2369c09637aa",
+  "git_status": "?? course/records/27-final-mechanical-review.json\n",
+  "exit_code": 0,
+  "log_sha256": "bc8a3d57cc1190c97a6204ae16e23957ed3786f009d3be127d3778349d9aa2dd"
+}

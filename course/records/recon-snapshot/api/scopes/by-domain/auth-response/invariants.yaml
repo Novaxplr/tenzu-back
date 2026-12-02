@@ -1,0 +1,98 @@
+schema_version: '1.0'
+artifact: invariants
+artifact_id: scope:auth-response/invariants
+scope:
+  id: scope:auth-response
+  kind: domain
+  source: auth-response
+  docs_path: docs/agent/api/scopes/by-domain/auth-response
+status: partial
+evidence_mode: mixed
+last_validated: '2026-12-02T05:37:51.423440+00:00'
+owners:
+  primary: null
+  source_of_truth: true
+depends_on:
+  artifacts: []
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:invariants-source
+  kind: source
+  path: src/auth/api/__init__.py
+  symbol: null
+  command: null
+  observation: Source inspected
+  confidence: high
+unknowns:
+- Student review and teacher acceptance are pending.
+invariants:
+- id: invariant:field-whitelist
+  summary: Public auth config/error outputs contain exactly schema fields. Unknown password, client_secret,
+    secret, refresh and internal keys are discarded where not declared.
+  change_policy: forbidden
+  enforcement_locations:
+  - src/auth/serializers.py
+  test_locations:
+  - src/tests/auth/test_response_contracts.py
+  test_symbols: test_auth_config_exact_http_contract; test_continue_signup_error_exact_http_contract
+  evidence_refs:
+  - ev:invariants-source
+- id: invariant:alias-null
+  summary: HTTP output uses clientId/errorProcess/socialSessionKey. Missing optional client_id/session/email
+    remains JSON null; do not set exclude_none.
+  change_policy: forbidden
+  enforcement_locations:
+  - src/base/serializers/__init__.py
+  test_locations:
+  - src/tests/auth/test_response_contracts.py
+  test_symbols: test_auth_config_exact_http_contract; test_continue_signup_error_exact_http_contract
+  evidence_refs:
+  - ev:invariants-source
+- id: invariant:query-semantics
+  summary: 'Use parse_qs(urlparse(url).query) defaults: blanks ignored, first nonblank duplicate wins,
+    percent/plus decoding unchanged. Never switch to dict(parse_qsl(...)).'
+  change_policy: forbidden
+  enforcement_locations:
+  - src/auth/api/__init__.py
+  - src/auth/services/__init__.py
+  test_locations:
+  - src/tests/auth/test_response_contracts.py
+  test_symbols: test_continue_signup_token_exact_http_contract; test_continue_signup_error_exact_http_contract
+  evidence_refs:
+  - ev:invariants-source
+- id: invariant:response-selection
+  summary: If access key exists select TokenObtainPairOutputSchema even if error also exists; invalid
+    token data raises ValidationError without fallback. Otherwise validate AuthSocialSignupError.
+  change_policy: forbidden
+  enforcement_locations:
+  - src/auth/api/__init__.py
+  - src/auth/services/__init__.py
+  test_locations:
+  - src/tests/auth/test_response_contracts.py
+  test_symbols: test_continue_signup_invalid_response_is_not_silently_accepted; test_continue_signup_token_exact_http_contract
+  evidence_refs:
+  - ev:invariants-source
+- id: invariant:side-effects
+  summary: Session retrieval, pending signup clearing, accepted_terms update and process_signup stay in
+    API; extracted parser cannot call ORM/session/token issuance.
+  change_policy: forbidden
+  enforcement_locations:
+  - src/auth/api/__init__.py
+  test_locations:
+  - src/tests/auth/test_response_contracts.py
+  test_symbols: test_continue_signup_immediate_redirect
+  evidence_refs:
+  - ev:invariants-source
+- id: invariant:error-mapping
+  summary: Missing pending signup remains 404; HttpResponseServerError remains 424; other nonredirect
+    HttpResponse raises ValueError; ImmediateHttpResponse redirects are parsed.
+  change_policy: forbidden
+  enforcement_locations:
+  - src/auth/api/__init__.py
+  test_locations:
+  - src/tests/auth/test_response_contracts.py
+  test_symbols: test_continue_signup_no_pending_returns_404; test_continue_signup_server_error_returns_424;
+    test_continue_signup_unexpected_response_still_raises
+  evidence_refs:
+  - ev:invariants-source

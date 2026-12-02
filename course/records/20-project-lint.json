@@ -1,0 +1,22 @@
+{
+  "label": "20-project-lint",
+  "started_at": "2026-12-02T05:41:37.208837+00:00",
+  "finished_at": "2026-12-02T05:41:37.239494+00:00",
+  "argv": [
+    "ruff",
+    "check",
+    "--isolated",
+    "--select",
+    "E4,E7,E9,F,I",
+    "--config",
+    "src=[\"src\"]",
+    "src/auth/api/__init__.py",
+    "src/auth/services/__init__.py",
+    "src/tests/auth/test_response_contracts.py"
+  ],
+  "cwd": "/workspace/scratch/b6461dd58e67/tenzu-back",
+  "head": "7b64738e95ee4142b884acc1396a5a87bd381d6b",
+  "git_status": " M src/auth/api/__init__.py\n M src/auth/services/__init__.py\n?? course/records/17-refactor-contracts.json\n?? course/records/18-response-equivalence.json\n?? course/records/19-scoped-lint.json\n?? course/records/after.jsonl\n?? course/records/refactor-coverage.json\n?? course/records/refactor-junit.xml\n",
+  "exit_code": 1,
+  "log_sha256": "1f7a7eb4f8e85b50223c688a85ab8c9cbef8d43a283795a9d6a545985dc29c58"
+}

@@ -1,0 +1,9 @@
+{
+  "upstream_sha": "97e8d271e4787b156a30fd674a5b1052c57a1d7e",
+  "test_count": 41,
+  "http_cases": 22,
+  "sha256": {
+    "src/tests/auth/test_response_contracts.py": "82e916ad3f63b879d5b4b15686a45a08da9f2907d5b49d3e0297d73f2ac837c2",
+    "docs/agent/api/scopes/by-domain/auth-response/invariants.yaml": "f67bd578f24263885ac7c6d171c4dc1c0f1198f84440456b4730f6dea7da343e"
+  }
+}

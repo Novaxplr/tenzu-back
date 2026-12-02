@@ -1,0 +1,15 @@
+{
+  "label": "10-baseline-initial",
+  "started_at": "2026-12-02T05:35:26.985555+00:00",
+  "finished_at": "2026-12-02T05:35:28.822180+00:00",
+  "argv": [
+    "bash",
+    "tenzu-back/course/scripts/run_tests.sh",
+    "tests/auth/test_response_contracts.py"
+  ],
+  "cwd": "/workspace/scratch/b6461dd58e67",
+  "head": "97e8d271e4787b156a30fd674a5b1052c57a1d7e",
+  "git_status": "?? course/\n?? src/tests/auth/test_response_contracts.py\n",
+  "exit_code": 1,
+  "log_sha256": "d4ca30602d0dec2cb4528ea524d89004b21a4fcd984914de9d68d3d8db69a159"
+}

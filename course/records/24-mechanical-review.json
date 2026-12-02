@@ -1,0 +1,14 @@
+{
+  "label": "24-mechanical-review",
+  "started_at": "2026-12-02T05:42:44.609252+00:00",
+  "finished_at": "2026-12-02T05:42:44.660980+00:00",
+  "argv": [
+    "python",
+    "tenzu-back/course/scripts/review_equivalence.py"
+  ],
+  "cwd": "/workspace/scratch/b6461dd58e67",
+  "head": "c7d9e733ba7a35af03022a1abec785d254910650",
+  "git_status": "?? course/records/17-refactor-contracts.json\n?? course/records/18-response-equivalence.json\n?? course/records/19-scoped-lint.json\n?? course/records/20-project-lint.json\n?? course/records/21-controlled-counterexamples.json\n?? course/records/22-core-lint.json\n?? course/records/23-production-imports.json\n?? course/records/after.jsonl\n?? course/records/counterexamples/\n?? course/records/refactor-coverage.json\n?? course/records/refactor-junit.xml\n?? course/scripts/counterexamples.py\n?? course/scripts/review_equivalence.py\n",
+  "exit_code": 0,
+  "log_sha256": "60498f5a7a1caf2961c2f7627b4b2e93f033652dee0c13a7a01f835a2b97de5d"
+}

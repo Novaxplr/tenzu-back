@@ -1,0 +1,294 @@
+diff --git a/docs/agent/api/repo/repo-inventory.yaml b/docs/agent/api/repo/repo-inventory.yaml
+index 22f8843..4213509 100644
+--- a/docs/agent/api/repo/repo-inventory.yaml
++++ b/docs/agent/api/repo/repo-inventory.yaml
+@@ -8,7 +8,7 @@ scope:
+   docs_path: docs/agent/api/repo
+ status: partial
+ evidence_mode: mixed
+-last_validated: '2026-12-02T05:37:51.423440+00:00'
++last_validated: '2026-12-02T05:43:50.895316+00:00'
+ owners:
+   primary: null
+   source_of_truth: true
+@@ -61,7 +61,8 @@ commands:
+   command: python course/scripts/compare_responses.py course/records/before.jsonl course/records/after.jsonl
+ - id: command:lint
+   cwd: .
+-  command: ruff check src/auth/api/__init__.py src/auth/services/__init__.py src/tests/auth/test_response_contracts.py
++  command: ruff check --isolated --select E4,E7,E9,F src/auth/api/__init__.py src/auth/services/__init__.py
++    src/tests/auth/test_response_contracts.py
+ external_boundaries:
+ - PostgreSQL ORM
+ - django-allauth session/signup implementation
+diff --git a/docs/agent/api/repo/validation-baseline.yaml b/docs/agent/api/repo/validation-baseline.yaml
+index ce61da5..2fa648f 100644
+--- a/docs/agent/api/repo/validation-baseline.yaml
++++ b/docs/agent/api/repo/validation-baseline.yaml
+@@ -8,7 +8,7 @@ scope:
+   docs_path: docs/agent/api/repo
+ status: partial
+ evidence_mode: mixed
+-last_validated: '2026-12-02T05:37:51.423440+00:00'
++last_validated: '2026-12-02T05:43:50.895316+00:00'
+ owners:
+   primary: null
+   source_of_truth: true
+@@ -24,18 +24,45 @@ evidence:
+   command: null
+   observation: Source inspected
+   confidence: high
++- id: ev:validation-baseline-results
++  kind: command_log
++  path: course/records/18-response-equivalence.log
++  symbol: null
++  command: python course/scripts/compare_responses.py course/records/before.jsonl course/records/after.jsonl
++  observation: 22 cases equal with zero status/JSON differences
++  confidence: high
+ unknowns:
+ - Student review and teacher acceptance are pending.
+ commands:
+ - id: command:contracts-observation
+   command_ref: command:contracts
+-  status: pending
++  status: passed
++  baseline: 41 passed
++  after: 41 passed
++  before_log: course/records/14-baseline-final.log
++  after_log: course/records/17-refactor-contracts.log
++- id: command:equivalence-observation
++  command_ref: command:equivalence
++  status: passed
++  cases: 22
++  status_differences: 0
++  json_differences: 0
++  log: course/records/18-response-equivalence.log
+ - id: command:integration-observation
+   command_ref: command:existing-auth
+-  status: pending
++  status: blocked
++  result: Existing test_auth_config errors during PostgreSQL setup; connection refused
++  log: course/records/12-existing-auth-baseline.log
++- id: command:lint-observation
++  command_ref: command:lint
++  status: passed_core_rules
++  notes: Core E4/E7/E9/F and production import sorting pass. Broader initial lint reported legacy/style
++    findings; frozen test import grouping warning remains.
+ blockers:
+-- Official Docker unavailable
+-- Pi model provider not configured
++- Official Docker stack unavailable
++- Local PostgreSQL absent; cloud Unix socket creation rejected
++- Pi CLI has no model credentials
++- GitHub browser sign-in/fork pending
+ recommended_order:
+ - command:contracts
+ - command:equivalence
+diff --git a/docs/agent/api/scopes/by-domain/auth-response/adr.yaml b/docs/agent/api/scopes/by-domain/auth-response/adr.yaml
+index 2cae97a..49818f1 100644
+--- a/docs/agent/api/scopes/by-domain/auth-response/adr.yaml
++++ b/docs/agent/api/scopes/by-domain/auth-response/adr.yaml
+@@ -8,7 +8,7 @@ scope:
+   docs_path: docs/agent/api/scopes/by-domain/auth-response
+ status: partial
+ evidence_mode: mixed
+-last_validated: '2026-12-02T05:37:51.423440+00:00'
++last_validated: '2026-12-02T05:43:50.895316+00:00'
+ owners:
+   primary: null
+   source_of_truth: true
+@@ -29,7 +29,7 @@ unknowns:
+ adrs:
+ - id: adr:extract-response-translation
+   title: Keep token schema translation in auth service layer
+-  status: proposed
++  status: implemented_agent_verified_student_review_pending
+   context: JWT schema module imports ORM; moving it into auth.serializers would expand schema-layer coupling
+   decision: Extract current redirect query translation into auth.services.serialize_social_signup_response;
+     preserve all parsing and schema validation semantics
+diff --git a/docs/agent/api/scopes/by-domain/auth-response/architecture.yaml b/docs/agent/api/scopes/by-domain/auth-response/architecture.yaml
+index 0bd41b0..d8e656a 100644
+--- a/docs/agent/api/scopes/by-domain/auth-response/architecture.yaml
++++ b/docs/agent/api/scopes/by-domain/auth-response/architecture.yaml
+@@ -8,7 +8,7 @@ scope:
+   docs_path: docs/agent/api/scopes/by-domain/auth-response
+ status: partial
+ evidence_mode: mixed
+-last_validated: '2026-12-02T05:37:51.423440+00:00'
++last_validated: '2026-12-02T05:43:50.895316+00:00'
+ owners:
+   primary: null
+   source_of_truth: true
+@@ -24,6 +24,13 @@ evidence:
+   command: null
+   observation: Source inspected
+   confidence: high
++- id: ev:architecture-service
++  kind: source
++  path: src/auth/services/__init__.py
++  symbol: serialize_social_signup_response
++  command: null
++  observation: Extracted pure translation function called by API
++  confidence: high
+ unknowns:
+ - Student review and teacher acceptance are pending.
+ architecture:
+@@ -63,7 +70,8 @@ components:
+   - ev:architecture-source
+ - id: component:auth-service
+   path: src/auth/services/__init__.py
+-  responsibility: Credential generation and response translation
++  responsibility: Credential generation and pure serialize_social_signup_response translation (separate
++    functions)
+   evidence_refs:
+   - ev:architecture-source
+ - id: component:auth-schema
+@@ -89,5 +97,5 @@ side_effect_boundaries:
+   - Pending signup cleanup
+   - Signup processing
+ - component_ref: component:auth-service
+-  notes: Proposed parser will perform only URL decoding and schema validation; create_auth_credentials
+-    remains stateful
++  notes: serialize_social_signup_response performs only URL decoding and existing schema validation. create_auth_credentials
++    remains stateful and unchanged.
+diff --git a/docs/agent/api/scopes/by-domain/auth-response/data-flow.yaml b/docs/agent/api/scopes/by-domain/auth-response/data-flow.yaml
+index 808011d..e1522f3 100644
+--- a/docs/agent/api/scopes/by-domain/auth-response/data-flow.yaml
++++ b/docs/agent/api/scopes/by-domain/auth-response/data-flow.yaml
+@@ -8,7 +8,7 @@ scope:
+   docs_path: docs/agent/api/scopes/by-domain/auth-response
+ status: partial
+ evidence_mode: mixed
+-last_validated: '2026-12-02T05:39:55.956254+00:00'
++last_validated: '2026-12-02T05:43:50.895316+00:00'
+ owners:
+   primary: null
+   source_of_truth: true
+@@ -44,8 +44,7 @@ flows:
+     action: Keep ImmediateHttpResponse and 424/ValueError mapping
+   - order: 4
+     component_ref: component:auth-service
+-    action: Translate redirect query using contract:social-signup-response; extraction is planned before
+-      implementation
++    action: Call serialize_social_signup_response to translate query according to contract:social-signup-response
+   outputs:
+   - TokenObtainPairOutputSchema or AuthSocialSignupError
+   error_states:
+diff --git a/docs/agent/api/scopes/by-domain/auth-response/design-issues.yaml b/docs/agent/api/scopes/by-domain/auth-response/design-issues.yaml
+index ad71267..9c21090 100644
+--- a/docs/agent/api/scopes/by-domain/auth-response/design-issues.yaml
++++ b/docs/agent/api/scopes/by-domain/auth-response/design-issues.yaml
+@@ -8,7 +8,7 @@ scope:
+   docs_path: docs/agent/api/scopes/by-domain/auth-response
+ status: partial
+ evidence_mode: mixed
+-last_validated: '2026-12-02T05:37:51.423440+00:00'
++last_validated: '2026-12-02T05:43:50.895316+00:00'
+ owners:
+   primary: null
+   source_of_truth: true
+@@ -34,6 +34,9 @@ issues:
+   recommended_action: Extract behavior unchanged into existing auth.services module
+   evidence_refs:
+   - ev:design-issues-source
++  status: addressed
++  notes: Retained because live ADR references the design issue; actual refactor is verified by AST and
++    HTTP corpus.
+ - id: issue:integration-environment
+   kind: validation_gap
+   summary: Official Docker stack and PostgreSQL suite not yet available in cloud
+diff --git a/docs/agent/api/scopes/by-domain/auth-response/risk-register.yaml b/docs/agent/api/scopes/by-domain/auth-response/risk-register.yaml
+index d3cce73..a7f008a 100644
+--- a/docs/agent/api/scopes/by-domain/auth-response/risk-register.yaml
++++ b/docs/agent/api/scopes/by-domain/auth-response/risk-register.yaml
+@@ -8,7 +8,7 @@ scope:
+   docs_path: docs/agent/api/scopes/by-domain/auth-response
+ status: partial
+ evidence_mode: mixed
+-last_validated: '2026-12-02T05:37:51.423440+00:00'
++last_validated: '2026-12-02T05:43:50.895316+00:00'
+ owners:
+   primary: null
+   source_of_truth: true
+@@ -24,6 +24,13 @@ evidence:
+   command: null
+   observation: Source inspected
+   confidence: high
++- id: ev:risk-register-counterexamples
++  kind: command_result
++  path: course/records/counterexamples/results.json
++  symbol: null
++  command: python course/scripts/counterexamples.py
++  observation: Two injected faults pass weak assertions but fail strong contracts
++  confidence: high
+ unknowns:
+ - Student review and teacher acceptance are pending.
+ risks:
+@@ -31,7 +38,7 @@ risks:
+   title: URL refactor changes blank/duplicate/branch semantics
+   severity: high
+   confidence: high
+-  status: open
++  status: mitigated_for_characterized_corpus
+   evidence_refs:
+   - ev:risk-register-source
+   affected_refs:
+@@ -41,11 +48,13 @@ risks:
+   recommended_action: Freeze repeated/blank query cases before changing production code
+   test_refs:
+   - testplan:auth-contracts
++  notes: Retained for ongoing risk-to-test routing; controlled fault injection detects representative
++    regressions.
+ - id: risk:field-leak
+   title: Unknown secret fields accidentally become public
+   severity: high
+   confidence: high
+-  status: open
++  status: mitigated_for_characterized_corpus
+   evidence_refs:
+   - ev:risk-register-source
+   affected_refs:
+@@ -54,6 +63,8 @@ risks:
+   recommended_action: Assert complete payload equality with secret-bearing inputs
+   test_refs:
+   - testplan:auth-contracts
++  notes: Retained for ongoing risk-to-test routing; controlled fault injection detects representative
++    regressions.
+ - id: risk:integration-gap
+   title: Mocked allauth boundaries do not establish production signup correctness
+   severity: medium
+diff --git a/docs/agent/api/scopes/by-domain/auth-response/testing-strategy.yaml b/docs/agent/api/scopes/by-domain/auth-response/testing-strategy.yaml
+index eb9a98b..812d43a 100644
+--- a/docs/agent/api/scopes/by-domain/auth-response/testing-strategy.yaml
++++ b/docs/agent/api/scopes/by-domain/auth-response/testing-strategy.yaml
+@@ -8,7 +8,7 @@ scope:
+   docs_path: docs/agent/api/scopes/by-domain/auth-response
+ status: partial
+ evidence_mode: mixed
+-last_validated: '2026-12-02T05:37:51.423440+00:00'
++last_validated: '2026-12-02T05:43:50.895316+00:00'
+ owners:
+   primary: null
+   source_of_truth: true
+@@ -24,12 +24,21 @@ evidence:
+   command: null
+   observation: Source inspected
+   confidence: high
++- id: ev:testing-strategy-results
++  kind: command_log
++  path: course/records/17-refactor-contracts.log
++  symbol: null
++  command: bash course/scripts/run_tests.sh tests/auth/test_response_contracts.py
++  observation: 41 passed; auth/serializers.py 100%, total auth package 31%
++  confidence: high
+ unknowns:
+ - Student review and teacher acceptance are pending.
+ test_structure:
+ - path: src/tests/auth/test_response_contracts.py
+   layer: Real Django Ninja in-process HTTP + real Pydantic schemas; mocked external allauth session/signup
+     response
++  observed_tests: 41
++  http_cases_captured: 22
+ - path: src/tests/auth/test_api.py
+   layer: Existing database-backed integration suite
+ quality_attribute_coverage:

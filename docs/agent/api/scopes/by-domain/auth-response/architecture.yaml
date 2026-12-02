@@ -1,0 +1,101 @@
+schema_version: '1.0'
+artifact: architecture
+artifact_id: scope:auth-response/architecture
+scope:
+  id: scope:auth-response
+  kind: domain
+  source: auth-response
+  docs_path: docs/agent/api/scopes/by-domain/auth-response
+status: partial
+evidence_mode: mixed
+last_validated: '2026-12-02T05:43:50.895316+00:00'
+owners:
+  primary: null
+  source_of_truth: true
+depends_on:
+  artifacts: []
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:architecture-source
+  kind: source
+  path: src/auth/api/__init__.py
+  symbol: null
+  command: null
+  observation: Source inspected
+  confidence: high
+- id: ev:architecture-service
+  kind: source
+  path: src/auth/services/__init__.py
+  symbol: serialize_social_signup_response
+  command: null
+  observation: Extracted pure translation function called by API
+  confidence: high
+unknowns:
+- Student review and teacher acceptance are pending.
+architecture:
+  style: Django modular monolith with Django Ninja API and service/repository layers
+  style_rationale: configurations.api composes domain routers; auth API delegates to services and allauth
+  alternatives_considered:
+  - name: Keep parser in API
+    tradeoff: Preserves current coupling of orchestration and response translation
+  - name: Put JWT parsing in auth.serializers
+    tradeoff: Would introduce schema-layer dependency on ORM-backed ninja_jwt.schema
+  boundaries:
+  - API orchestration
+  - Auth service translation
+  - Public schemas
+  - allauth external integration
+  reliability_expectations:
+    availability_target: null
+    degradation_strategy: Preserve existing 404/424/ValueError branches
+    recovery_strategy: null
+    backup_or_failover: null
+  observability_expectations:
+    logs: Unexpected allauth response is logged by auth.api
+    metrics: null
+    traces: null
+    alerts: null
+  security_assumptions:
+  - Only schema-declared fields are serialized
+  - Token generation and session processing remain outside the extracted translation helper
+  deployment_shape:
+    runtime: Python 3.14
+    official: Docker Compose with PostgreSQL and supporting services
+components:
+- id: component:auth-api
+  path: src/auth/api/__init__.py
+  responsibility: HTTP routing, allauth session orchestration and status mapping
+  evidence_refs:
+  - ev:architecture-source
+- id: component:auth-service
+  path: src/auth/services/__init__.py
+  responsibility: Credential generation and pure serialize_social_signup_response translation (separate
+    functions)
+  evidence_refs:
+  - ev:architecture-source
+- id: component:auth-schema
+  path: src/auth/serializers.py
+  responsibility: Allowlisted auth response schemas
+  evidence_refs:
+  - ev:architecture-source
+- id: component:base-schema
+  path: src/base/serializers/__init__.py
+  responsibility: Shared aliases and response envelope
+  evidence_refs:
+  - ev:architecture-source
+dependency_direction:
+  allowed:
+  - auth.api -> auth.services -> schemas
+  - auth.serializers -> base.serializers
+execution_flows:
+- flow_ref: flow:social-signup
+side_effect_boundaries:
+- component_ref: component:auth-api
+  effects:
+  - Session retrieval
+  - Pending signup cleanup
+  - Signup processing
+- component_ref: component:auth-service
+  notes: serialize_social_signup_response performs only URL decoding and existing schema validation. create_auth_credentials
+    remains stateful and unchanged.

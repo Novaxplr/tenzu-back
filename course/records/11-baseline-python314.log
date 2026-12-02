@@ -1,0 +1,52 @@
+START 2026-12-02T05:37:57.026185+00:00
+HEAD 97e8d271e4787b156a30fd674a5b1052c57a1d7e
+CWD /workspace/scratch/b6461dd58e67
+ARGV ["bash", "tenzu-back/course/scripts/run_tests.sh", "tests/auth/test_response_contracts.py"]
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.1.1, pluggy-1.6.0
+django: version: 6.1.2, settings: tests.settings_test (from option)
+rootdir: /workspace/scratch/b6461dd58e67/tenzu-back/src
+configfile: pytest.ini
+plugins: django-4.14.0, rerunfailures-16.7, cov-7.1.0, xdist-3.8.0, Faker-40.43.0, anyio-4.15.1, asyncio-1.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 37 items
+
+tests/auth/test_response_contracts.py .................................F [ 91%]
+...                                                                      [100%]
+
+=================================== FAILURES ===================================
+_________________ test_continue_signup_no_pending_returns_404 __________________
+
+sync_client = <tests.utils.testclient.TestSyncClient object at 0x7f79931a53b0>
+pending_signup = namespace(state={'data': {}})
+assert_response = <function assert_response.<locals>.check at 0x7f79931e1640>
+
+    def test_continue_signup_no_pending_returns_404(sync_client, pending_signup, assert_response):
+        with patch('auth.api.flows.signup.get_pending_signup', return_value=None):
+            response = sync_client.post('/auth/provider/continue_signup', json={'socialSessionKey': 'session'})
+>       assert_response(response, 404, {'error': {'code': 'not_found', 'detail': None, 'msg': 'No pending social login found'}})
+
+tests/auth/test_response_contracts.py:120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <ninja.testing.client.NinjaResponse object at 0x7f79931a5630>
+expected_status = 404
+expected_json = {'error': {'code': 'not_found', 'detail': None, 'msg': 'No pending social login found'}}
+
+    def check(response, expected_status, expected_json):
+        actual = {'status': response.status_code, 'json': response.json()}
+>       assert actual == {'status': expected_status, 'json': expected_json}
+E       AssertionError: assert {'status': 40...ogin found'}}} == {'status': 40...ogin found'}}}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {'json': {'error': {'code': 'not-found', 'detail': 'not-found-error', 'msg': 'No pending social login found'}}} != {'json': {'error': {'code': 'not_found', 'detail': None, 'msg': 'No pending social login found'}}}
+E         Use -v to get more diff
+
+tests/auth/test_response_contracts.py:22: AssertionError
+=========================== short test summary info ============================
+FAILED tests/auth/test_response_contracts.py::test_continue_signup_no_pending_returns_404
+========================= 1 failed, 36 passed in 0.53s =========================
+
+END 2026-12-02T05:38:04.213288+00:00
+EXIT_CODE 1

@@ -1,0 +1,49 @@
+schema_version: '1.0'
+artifact: scopes
+artifact_id: repo:scopes
+scope:
+  id: scope:tenzu
+  kind: repo
+  source: .
+  docs_path: docs/agent/api/repo
+status: partial
+evidence_mode: mixed
+last_validated: '2026-12-02T05:37:51.423440+00:00'
+owners:
+  primary: null
+  source_of_truth: true
+depends_on:
+  artifacts: []
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:scopes-source
+  kind: source
+  path: src/auth/api/__init__.py
+  symbol: null
+  command: null
+  observation: Source inspected
+  confidence: high
+unknowns:
+- Student review and teacher acceptance are pending.
+scopes:
+- id: scope:tenzu
+  kind: repo
+  source: .
+  docs_path: docs/agent/api/repo
+- id: scope:auth-response
+  kind: domain
+  source: auth-response
+  paths:
+  - src/auth/api/__init__.py
+  - src/auth/services/__init__.py
+  - src/auth/serializers.py
+  - src/tests/auth/test_response_contracts.py
+  docs_path: docs/agent/api/scopes/by-domain/auth-response
+  contract_refs:
+  - contract:auth-config
+  - contract:social-signup-response
+routing_rules:
+- domain: auth-response
+  scope_ref: scope:auth-response
+- fallback: scope:tenzu

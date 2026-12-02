@@ -1,0 +1,16 @@
+{
+  "label": "13-baseline-green",
+  "started_at": "2026-12-02T05:38:51.635089+00:00",
+  "finished_at": "2026-12-02T05:38:54.664379+00:00",
+  "argv": [
+    "bash",
+    "tenzu-back/course/scripts/run_tests.sh",
+    "tests/auth/test_response_contracts.py",
+    "--junitxml=../course/records/baseline-junit.xml"
+  ],
+  "cwd": "/workspace/scratch/b6461dd58e67",
+  "head": "97e8d271e4787b156a30fd674a5b1052c57a1d7e",
+  "git_status": "?? REFACTOR-SCOPE.md\n?? course/\n?? docs/\n?? src/tests/auth/test_response_contracts.py\n",
+  "exit_code": 0,
+  "log_sha256": "536ba7db646eac814ff5b49cb385fff5fe4ad3db73d72b09cd0e06f97479b6ec"
+}

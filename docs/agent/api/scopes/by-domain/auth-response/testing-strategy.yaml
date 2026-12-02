@@ -1,0 +1,80 @@
+schema_version: '1.0'
+artifact: testing_strategy
+artifact_id: scope:auth-response/testing-strategy
+scope:
+  id: scope:auth-response
+  kind: domain
+  source: auth-response
+  docs_path: docs/agent/api/scopes/by-domain/auth-response
+status: partial
+evidence_mode: mixed
+last_validated: '2026-12-02T05:43:50.895316+00:00'
+owners:
+  primary: null
+  source_of_truth: true
+depends_on:
+  artifacts: []
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:testing-strategy-source
+  kind: source
+  path: src/auth/api/__init__.py
+  symbol: null
+  command: null
+  observation: Source inspected
+  confidence: high
+- id: ev:testing-strategy-results
+  kind: command_log
+  path: course/records/17-refactor-contracts.log
+  symbol: null
+  command: bash course/scripts/run_tests.sh tests/auth/test_response_contracts.py
+  observation: 41 passed; auth/serializers.py 100%, total auth package 31%
+  confidence: high
+unknowns:
+- Student review and teacher acceptance are pending.
+test_structure:
+- path: src/tests/auth/test_response_contracts.py
+  layer: Real Django Ninja in-process HTTP + real Pydantic schemas; mocked external allauth session/signup
+    response
+  observed_tests: 41
+  http_cases_captured: 22
+- path: src/tests/auth/test_api.py
+  layer: Existing database-backed integration suite
+quality_attribute_coverage:
+- name: compatibility
+  testplan_ref: testplan:auth-contracts
+- name: confidentiality
+  risk_ref: risk:field-leak
+  testplan_ref: testplan:auth-contracts
+coverage_gaps:
+- No live provider, LDAP, Redis or PostgreSQL integration coverage from new isolated tests
+- Input-space corpus is finite; equality is not a proof for all inputs
+risk_to_test_priorities:
+- risk_ref: risk:query-drift
+  testplan_ref: testplan:auth-contracts
+  priority: 1
+- risk_ref: risk:field-leak
+  testplan_ref: testplan:auth-contracts
+  priority: 1
+- risk_ref: risk:integration-gap
+  testplan_ref: testplan:auth-integration
+  priority: 2
+known_blockers:
+- Cloud local socket restrictions
+- Pi CLI has no model provider credentials
+operability_checks:
+- Record command exit codes and exact source/test hashes
+test_plans:
+- id: testplan:auth-contracts
+  objective: Compare exact auth HTTP status and JSON, invalid payload behavior and branch selection
+  layer: contract
+  related_refs:
+  - contract:auth-config
+  - contract:social-signup-response
+  - command:contracts
+- id: testplan:auth-integration
+  objective: Keep and run upstream social auth tests with PostgreSQL
+  layer: integration
+  related_refs:
+  - command:existing-auth

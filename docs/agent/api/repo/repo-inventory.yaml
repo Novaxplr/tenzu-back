@@ -1,0 +1,75 @@
+schema_version: '1.0'
+artifact: repo_inventory
+artifact_id: repo:repo-inventory
+scope:
+  id: scope:tenzu
+  kind: repo
+  source: .
+  docs_path: docs/agent/api/repo
+status: partial
+evidence_mode: mixed
+last_validated: '2026-12-02T05:43:50.895316+00:00'
+owners:
+  primary: null
+  source_of_truth: true
+depends_on:
+  artifacts: []
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:repo-inventory-source
+  kind: source
+  path: src/auth/api/__init__.py
+  symbol: null
+  command: null
+  observation: Source inspected
+  confidence: high
+unknowns:
+- Student review and teacher acceptance are pending.
+project:
+  name: Tenzu
+  upstream: https://github.com/BIRU-Scop/tenzu-back
+  source_sha: 97e8d271e4787b156a30fd674a5b1052c57a1d7e
+  license: AGPL-3.0-or-later
+  inspection_scope: Auth response serialization; other subsystems sampled, not exhaustively reconstructed
+directories:
+- id: repo:auth-files
+  path: src/auth
+  component_ref: component:auth-api
+- id: repo:serializer-base
+  path: src/base/serializers
+  component_ref: component:base-schema
+- id: repo:test-files
+  path: src/tests/auth
+entry_points:
+- path: src/configurations/api.py
+  symbol: api
+- path: src/auth/api/__init__.py
+  symbol: auth_router
+commands:
+- id: command:contracts
+  cwd: .
+  command: bash course/scripts/run_tests.sh tests/auth/test_response_contracts.py
+- id: command:existing-auth
+  cwd: .
+  command: bash course/scripts/run_tests.sh tests/auth/test_api.py tests/auth/test_api_auth.py
+- id: command:docs
+  cwd: .
+  command: python course/scripts/validate_docs.py
+- id: command:equivalence
+  cwd: .
+  command: python course/scripts/compare_responses.py course/records/before.jsonl course/records/after.jsonl
+- id: command:lint
+  cwd: .
+  command: ruff check --isolated --select E4,E7,E9,F src/auth/api/__init__.py src/auth/services/__init__.py
+    src/tests/auth/test_response_contracts.py
+external_boundaries:
+- PostgreSQL ORM
+- django-allauth session/signup implementation
+- OAuth providers
+- Redis/event and task workers
+configs:
+- src/pytest.ini
+- src/tests/settings_test.py
+- buildrun/docker/tenzu/Dockerfile
+- buildrun/docker/tenzu/requirements/devel.txt

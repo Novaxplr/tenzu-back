@@ -1,0 +1,51 @@
+schema_version: '1.0'
+artifact: data_model
+artifact_id: scope:auth-response/data-model
+scope:
+  id: scope:auth-response
+  kind: domain
+  source: auth-response
+  docs_path: docs/agent/api/scopes/by-domain/auth-response
+status: partial
+evidence_mode: mixed
+last_validated: '2026-12-02T05:37:51.423440+00:00'
+owners:
+  primary: null
+  source_of_truth: true
+depends_on:
+  artifacts: []
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:data-model-source
+  kind: source
+  path: src/auth/serializers.py
+  symbol: null
+  command: null
+  observation: Source inspected
+  confidence: high
+unknowns:
+- Student review and teacher acceptance are pending.
+entities:
+- id: entity:social-provider
+  symbol: SocialProvider
+  data_classification: Public provider metadata; client_id is public OAuth identifier
+  retention_class: Transient
+  evidence_refs:
+  - ev:data-model-source
+- id: entity:signup-error
+  symbol: AuthSocialSignupError
+  data_classification: Contains session reference and email; never log actual production values
+  retention_class: Transient
+  evidence_refs:
+  - ev:data-model-source
+lifecycles:
+- entity_ref: entity:signup-error
+  notes: Created from allauth redirect query; no persistence in serializer
+serialized_formats:
+- contract_ref: contract:auth-config
+- contract_ref: contract:social-signup-response
+retention_notes:
+- No new persisted data or migrations
+compliance_notes:
+- No legal compliance conclusion is inferred from this scope

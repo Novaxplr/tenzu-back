@@ -1,0 +1,20 @@
+{
+  "label": "17-refactor-contracts",
+  "started_at": "2026-12-02T05:40:54.145010+00:00",
+  "finished_at": "2026-12-02T05:40:57.677919+00:00",
+  "argv": [
+    "bash",
+    "tenzu-back/course/scripts/run_tests.sh",
+    "tests/auth/test_response_contracts.py",
+    "--cov=auth",
+    "--cov-branch",
+    "--cov-report=term-missing",
+    "--cov-report=json:../course/records/refactor-coverage.json",
+    "--junitxml=../course/records/refactor-junit.xml"
+  ],
+  "cwd": "/workspace/scratch/b6461dd58e67",
+  "head": "7b64738e95ee4142b884acc1396a5a87bd381d6b",
+  "git_status": " M src/auth/api/__init__.py\n M src/auth/services/__init__.py\n",
+  "exit_code": 0,
+  "log_sha256": "75a84a6392c1d1fe6bdef4a38a873aa4d0632035a306ed3acaae681afb66a6fb"
+}

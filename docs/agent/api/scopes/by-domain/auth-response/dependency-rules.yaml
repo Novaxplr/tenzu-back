@@ -1,0 +1,55 @@
+schema_version: '1.0'
+artifact: dependency_rules
+artifact_id: scope:auth-response/dependency-rules
+scope:
+  id: scope:auth-response
+  kind: domain
+  source: auth-response
+  docs_path: docs/agent/api/scopes/by-domain/auth-response
+status: partial
+evidence_mode: mixed
+last_validated: '2026-12-02T05:37:51.423440+00:00'
+owners:
+  primary: null
+  source_of_truth: true
+depends_on:
+  artifacts: []
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:dependency-rules-source
+  kind: source
+  path: src/auth/api/__init__.py
+  symbol: null
+  command: null
+  observation: Source inspected
+  confidence: high
+unknowns:
+- Student review and teacher acceptance are pending.
+layers:
+- API
+- Services
+- Schemas
+- Repositories/ORM
+rules:
+- id: repo:rule-auth-dependency
+  summary: API may import services and response schemas. Response translator may depend on urllib and
+    existing schemas; it cannot import API or initiate persistence.
+  protected: true
+  evidence_refs:
+  - ev:dependency-rules-source
+- id: repo:rule-no-schema-orm-expansion
+  summary: Keep auth.serializers depending on base.serializers; do not import ninja_jwt.schema there because
+    it imports users.models.
+  protected: true
+  evidence_refs:
+  - ev:dependency-rules-source
+allowed_dependencies:
+- from_component_ref: component:auth-api
+  to_component_ref: component:auth-service
+- from_component_ref: component:auth-schema
+  to_component_ref: component:base-schema
+violations: []
+coupling_hotspots:
+- path: src/ninja_jwt/schema.py
+  notes: Token output schema shares module with ORM-dependent input schemas; outside change scope

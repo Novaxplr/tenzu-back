@@ -1,0 +1,21 @@
+{
+  "label": "23-production-imports",
+  "started_at": "2026-12-02T05:42:16.815231+00:00",
+  "finished_at": "2026-12-02T05:42:16.841851+00:00",
+  "argv": [
+    "ruff",
+    "check",
+    "--isolated",
+    "--select",
+    "I",
+    "--config",
+    "src=[\"src\"]",
+    "src/auth/api/__init__.py",
+    "src/auth/services/__init__.py"
+  ],
+  "cwd": "/workspace/scratch/b6461dd58e67/tenzu-back",
+  "head": "c7d9e733ba7a35af03022a1abec785d254910650",
+  "git_status": "?? course/records/17-refactor-contracts.json\n?? course/records/18-response-equivalence.json\n?? course/records/19-scoped-lint.json\n?? course/records/20-project-lint.json\n?? course/records/22-core-lint.json\n?? course/records/after.jsonl\n?? course/records/refactor-coverage.json\n?? course/records/refactor-junit.xml\n?? course/scripts/counterexamples.py\n",
+  "exit_code": 0,
+  "log_sha256": "5e1a1455de145ed71c38cce3fd78352ad5577d75d18308b7a22060535ddd59ab"
+}

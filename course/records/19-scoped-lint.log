@@ -1,0 +1,148 @@
+START 2026-12-02T05:41:15.418054+00:00
+HEAD 7b64738e95ee4142b884acc1396a5a87bd381d6b
+CWD /workspace/scratch/b6461dd58e67
+ARGV ["ruff", "check", "tenzu-back/src/auth/api/__init__.py", "tenzu-back/src/auth/services/__init__.py", "tenzu-back/src/tests/auth/test_response_contracts.py"]
+UP009 [*] UTF-8 encoding declaration is unnecessary
+ --> tenzu-back/src/auth/api/__init__.py:1:1
+  |
+1 | # -*- coding: utf-8 -*-
+  | ^^^^^^^^^^^^^^^^^^^^^^^
+2 | # Copyright (C) 2024-2026 BIRU
+3 | #
+  |
+help: Remove unnecessary coding comment
+  |
+  - # -*- coding: utf-8 -*-
+1 | # Copyright (C) 2024-2026 BIRU
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tenzu-back/src/auth/api/__init__.py:19:1
+   |
+17 |   #
+18 |   # You can contact BIRU at ask@biru.sh
+19 | / import logging
+20 | |
+21 | | from allauth.core.exceptions import ImmediateHttpResponse
+22 | | from allauth.headless.internal.sessionkit import session_store
+23 | | from allauth.socialaccount.adapter import get_adapter as get_socialaccount_adapter
+24 | | from allauth.socialaccount.internal import flows
+25 | | from allauth.socialaccount.internal.flows.signup import (
+26 | |     clear_pending_signup,
+27 | |     process_signup,
+28 | | )
+29 | | from allauth.socialaccount.models import SocialApp
+30 | | from allauth.socialaccount.providers.base import AuthProcess, Provider
+31 | | from django.core.exceptions import ImproperlyConfigured
+32 | | from django.http import HttpResponse, HttpResponseRedirect, HttpResponseServerError
+33 | | from ninja import Form, Path, Router
+34 | |
+35 | | from auth.api.validators import (
+36 | |     ProviderContinueSignupValidator,
+37 | |     ProviderRedirectValidator,
+38 | | )
+39 | | from auth.decorators import add_allauth_properties
+40 | | from auth.serializers import AuthConfigSerializer, AuthSocialSignupError
+41 | | from auth.services import get_auth_config, serialize_social_signup_response
+42 | | from base.serializers import BaseDataSchema
+43 | | from commons.exceptions import api as ex
+44 | | from commons.exceptions.api.errors import (
+45 | |     ERROR_RESPONSE_400,
+46 | |     ERROR_RESPONSE_404,
+47 | |     ERROR_RESPONSE_422,
+48 | |     ERROR_RESPONSE_424,
+49 | | )
+50 | | from ninja_jwt.schema import TokenObtainPairOutputSchema
+   | |________________________________________________________^
+51 |
+52 |   logger = logging.getLogger(__name__)
+   |
+help: Organize imports
+   |
+30 | from allauth.socialaccount.providers.base import AuthProcess, Provider
+31 + from base.serializers import BaseDataSchema
+32 + from commons.exceptions import api as ex
+33 + from commons.exceptions.api.errors import (
+34 +     ERROR_RESPONSE_400,
+35 +     ERROR_RESPONSE_404,
+36 +     ERROR_RESPONSE_422,
+37 +     ERROR_RESPONSE_424,
+38 + )
+39 | from django.core.exceptions import ImproperlyConfigured
+40 | from django.http import HttpResponse, HttpResponseRedirect, HttpResponseServerError
+41 | from ninja import Form, Path, Router
+42 + from ninja_jwt.schema import TokenObtainPairOutputSchema
+43 |
+--------------------------------------------------------------------------------
+50 | from auth.services import get_auth_config, serialize_social_signup_response
+   - from base.serializers import BaseDataSchema
+   - from commons.exceptions import api as ex
+   - from commons.exceptions.api.errors import (
+   -     ERROR_RESPONSE_400,
+   -     ERROR_RESPONSE_404,
+   -     ERROR_RESPONSE_422,
+   -     ERROR_RESPONSE_424,
+   - )
+   - from ninja_jwt.schema import TokenObtainPairOutputSchema
+51 |
+   |
+
+TRY004 Prefer `TypeError` exception for invalid type
+   --> tenzu-back/src/auth/api/__init__.py:170:9
+    |
+168 |                 "Unexpected user state, probably an attempt to login to an existing user account using an untrusted email from provid…
+169 |             )
+170 |         raise ValueError(response)
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+171 |     return serialize_social_signup_response(response.url)
+    |
+
+UP009 [*] UTF-8 encoding declaration is unnecessary
+ --> tenzu-back/src/auth/services/__init__.py:1:1
+  |
+1 | # -*- coding: utf-8 -*-
+  | ^^^^^^^^^^^^^^^^^^^^^^^
+2 | # Copyright (C) 2024-2025 BIRU
+3 | #
+  |
+help: Remove unnecessary coding comment
+  |
+  - # -*- coding: utf-8 -*-
+1 | # Copyright (C) 2024-2025 BIRU
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tenzu-back/src/auth/services/__init__.py:19:1
+   |
+17 |   #
+18 |   # You can contact BIRU at ask@biru.sh
+19 | / from urllib.parse import parse_qs, urlparse
+20 | |
+21 | | from asgiref.sync import sync_to_async
+22 | |
+23 | | from auth.serializers import AuthConfigSerializer, AuthSocialSignupError
+24 | | from ninja_jwt import exceptions
+25 | | from ninja_jwt.schema import TokenObtainPairInputSchema, TokenObtainPairOutputSchema
+26 | | from ninja_jwt.settings import api_settings
+27 | | from ninja_jwt.tokens import RefreshToken
+28 | | from users import repositories as users_repositories
+29 | | from users.models import User
+   | |_____________________________^
+help: Organize imports
+   |
+21 | from asgiref.sync import sync_to_async
+   -
+   - from auth.serializers import AuthConfigSerializer, AuthSocialSignupError
+22 | from ninja_jwt import exceptions
+--------------------------------------------------------------------------------
+28 |
+29 + from auth.serializers import AuthConfigSerializer, AuthSocialSignupError
+30 +
+31 |
+   |
+
+Found 5 errors.
+[*] 4 fixable with `--fix`.
+
+END 2026-12-02T05:41:15.445060+00:00
+EXIT_CODE 1

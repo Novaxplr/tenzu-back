@@ -1,0 +1,45 @@
+schema_version: '1.0'
+artifact: design_issues
+artifact_id: scope:auth-response/design-issues
+scope:
+  id: scope:auth-response
+  kind: domain
+  source: auth-response
+  docs_path: docs/agent/api/scopes/by-domain/auth-response
+status: partial
+evidence_mode: mixed
+last_validated: '2026-12-02T05:43:50.895316+00:00'
+owners:
+  primary: null
+  source_of_truth: true
+depends_on:
+  artifacts: []
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:design-issues-source
+  kind: source
+  path: src/auth/api/__init__.py
+  symbol: null
+  command: null
+  observation: Source inspected
+  confidence: high
+unknowns:
+- Student review and teacher acceptance are pending.
+issues:
+- id: issue:api-response-translation
+  kind: separation_of_concerns
+  summary: API endpoint contains URL query decoding, result flattening, and output schema selection
+  component_ref: component:auth-api
+  recommended_action: Extract behavior unchanged into existing auth.services module
+  evidence_refs:
+  - ev:design-issues-source
+  status: addressed
+  notes: Retained because live ADR references the design issue; actual refactor is verified by AST and
+    HTTP corpus.
+- id: issue:integration-environment
+  kind: validation_gap
+  summary: Official Docker stack and PostgreSQL suite not yet available in cloud
+  recommended_action: Run exact in-process HTTP contracts and transparently report integration blocker
+  evidence_refs:
+  - ev:design-issues-source

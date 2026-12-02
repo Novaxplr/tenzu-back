@@ -1,0 +1,20 @@
+workflow: review-arch
+reviewer: Same Codex agent; independent student/team review pending
+verdict: approve_with_limitations
+inspected_production_files:
+- src/auth/api/__init__.py
+- src/auth/services/__init__.py
+checks:
+  test_assertions_weakened: false
+  protected_invariants_changed: false
+  response_fields_added: false
+  api_side_effect_prefix_ast_changed: false
+  extracted_logic_ast_changed_beyond_input_parameter: false
+  production_files_changed: 2
+limitations:
+- Mocked external allauth boundaries
+- Existing database integration test blocked
+- Frozen test import grouping warning under expanded lint profile
+evidence:
+- course/records/24-mechanical-review.log
+- course/records/18-response-equivalence.log

@@ -1,0 +1,17 @@
+workflow: risk-fix
+executor: Codex current session
+risk_refs:
+- risk:query-drift
+- risk:field-leak
+invariant_refs:
+- invariant:query-semantics
+- invariant:field-whitelist
+selection: Coverage risks at response serialization boundary
+minimal_fix: Add exact-output characterization and controlled fault-injection checks;
+  production behavior unchanged
+tests: src/tests/auth/test_response_contracts.py
+evidence:
+- course/records/21-controlled-counterexamples.log
+- course/records/24-mechanical-review.log
+risk_status: Mitigated for corpus; live OAuth/database gap remains
+protected_rules_changed: false

@@ -1,0 +1,46 @@
+schema_version: '1.0'
+artifact: adr
+artifact_id: scope:auth-response/adr
+scope:
+  id: scope:auth-response
+  kind: domain
+  source: auth-response
+  docs_path: docs/agent/api/scopes/by-domain/auth-response
+status: partial
+evidence_mode: mixed
+last_validated: '2026-12-02T05:37:51.423440+00:00'
+owners:
+  primary: null
+  source_of_truth: true
+depends_on:
+  artifacts: []
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:adr-source
+  kind: source
+  path: src/auth/api/__init__.py
+  symbol: null
+  command: null
+  observation: Source inspected
+  confidence: high
+unknowns:
+- Student review and teacher acceptance are pending.
+adrs:
+- id: adr:extract-response-translation
+  title: Keep token schema translation in auth service layer
+  status: proposed
+  context: JWT schema module imports ORM; moving it into auth.serializers would expand schema-layer coupling
+  decision: Extract current redirect query translation into auth.services.serialize_social_signup_response;
+    preserve all parsing and schema validation semantics
+  consequences:
+  - API retains side effects and HTTP mapping
+  - Service owns pure translation
+  - No JWT/schema redesign or invariants relaxation
+  alternatives:
+  - Keep translation inline
+  - Move into auth.serializers; rejected due to ORM schema dependency
+  related_refs:
+  - issue:api-response-translation
+  - repo:rule-no-schema-orm-expansion
+  - contract:social-signup-response

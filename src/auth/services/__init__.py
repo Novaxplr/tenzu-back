@@ -16,9 +16,11 @@
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # You can contact BIRU at ask@biru.sh
+from urllib.parse import parse_qs, urlparse
+
 from asgiref.sync import sync_to_async
 
-from auth.serializers import AuthConfigSerializer
+from auth.serializers import AuthConfigSerializer, AuthSocialSignupError
 from ninja_jwt import exceptions
 from ninja_jwt.schema import TokenObtainPairInputSchema, TokenObtainPairOutputSchema
 from ninja_jwt.settings import api_settings
@@ -54,3 +56,19 @@ def get_auth_config(request) -> AuthConfigSerializer:
     )
 
     return AuthConfigSerializer.model_validate(get_socialaccount_config_data(request))
+
+
+def serialize_social_signup_response(
+    redirect_url: str,
+) -> AuthSocialSignupError | TokenObtainPairOutputSchema:
+    """Translate an allauth redirect using contract:social-signup-response.
+
+    Keep the first nonblank query value and the existing access-key precedence.
+    Schema validation deliberately propagates invalid upstream responses.
+    """
+    result = {
+        key: value[0] for key, value in parse_qs(urlparse(redirect_url).query).items()
+    }
+    if "access" in result:
+        return TokenObtainPairOutputSchema.model_validate(result)
+    return AuthSocialSignupError.model_validate(result)
