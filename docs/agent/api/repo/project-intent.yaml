@@ -1,0 +1,109 @@
+schema_version: '1.0'
+artifact: project_intent
+artifact_id: repo:tenzu-back.intent
+scope:
+  id: scope:repo/tenzu-back
+  kind: repo
+  source: tenzu-back
+  docs_path: docs/agent/api/repo
+status: current
+evidence_mode: observed
+last_validated: '2026-12-02'
+owners:
+  primary: student refactor team (refactor/story-status-policy)
+  source_of_truth: true
+depends_on:
+  artifacts:
+  - repo:tenzu-back.inventory
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:intent.readme
+  kind: documentation
+  path: README.md
+  symbol: null
+  command: null
+  observation: Tenzu is presented as an open-source project-management tool; the backend is the API behind the web
+    client.
+  confidence: medium
+- id: ev:intent.api
+  kind: code
+  path: src/stories/stories/api/__init__.py
+  symbol: router
+  command: null
+  observation: Story endpoints are nested under projects and workflows, matching the product's project/workflow/story
+    hierarchy.
+  confidence: high
+- id: ev:intent.auth
+  kind: code
+  path: src/ninja_jwt/api.py
+  symbol: router
+  command: null
+  observation: Authentication is token based and mounted under /auth; permissions are enforced per project.
+  confidence: high
+unknowns: []
+intent:
+  product_goal: Provide the backend API for Tenzu's collaborative project management product (projects, kanban workflows,
+    stories, memberships).
+  target_users:
+  - product teams
+  - project managers
+  - developers using the REST API
+  - self-hosted operators
+  primary_journeys:
+  - sign in and obtain an access token
+  - create a project and invite members
+  - create a workflow with ordered statuses
+  - create a story in a status and move it across the board
+  - reorder stories inside a status
+  must_have_features:
+  - multi-tenant project membership and permissions
+  - kanban board with ordered workflows/statuses/stories
+  - story CRUD with optimistic concurrency (version)
+  - notifications and real-time events on story changes
+  non_goals:
+  - redesigning the public API or response shapes in this refactor
+  - introducing a workflow transition graph (the product currently allows any status inside the story's workflow)
+  - changing database engines or deployment topology
+  constraints:
+  - behavioural compatibility with clients of the 97e8d27 API
+  - PostgreSQL-only test suite; no SQLite fallback
+  - all existing tests must keep passing unmodified
+  assumptions:
+  - a story's status is expected to belong to the story's workflow
+  - the first status of a workflow (order, then name) is the landing status when a story changes workflow
+  open_questions:
+  - should the status/workflow coherence invariant be enforced by a database constraint?
+  - should reorder_stories share the same policy module?
+  quality_attributes:
+  - name: behavioural compatibility
+    priority: high
+    scenario: every accepted or rejected transition keeps the 97e8d27 status code, error detail and persisted fields
+  - name: testability without a database
+    priority: high
+    scenario: the decision rules run as pure Python and can be diffed against a frozen oracle
+  - name: explicit invariants
+    priority: medium
+    scenario: each rule has an ID, an enforcement point and evidence in invariants.yaml
+  - name: reviewability
+    priority: medium
+    scenario: a reviewer can trace every changed line to an invariant or contract ID
+  operating_constraints:
+  - Docker + PostgreSQL required for integration tests
+  - CI runs pytest with xdist
+  success_metrics:
+  - zero behaviour change on the 21-case matrix
+  - all pre-existing story tests pass unmodified
+  - new API contract tests pass in CI
+  risk_areas:
+  - implicit status rules
+  - notification side effects on workflow changes
+  - test fixtures that do not model FK coherence
+goals:
+- id: goal:status-policy
+  summary: Extract the implicit story status/workflow decision rules into a pure, executable policy without changing
+    observable behaviour.
+  status: in-progress
+- id: goal:validation-baseline
+  summary: Make equivalence checkable offline and in CI before touching production code.
+  status: in-progress

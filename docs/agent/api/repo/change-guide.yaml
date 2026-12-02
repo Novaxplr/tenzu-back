@@ -1,0 +1,89 @@
+schema_version: '1.0'
+artifact: change_guide
+artifact_id: repo:tenzu-back.change-guide
+scope:
+  id: scope:repo/tenzu-back
+  kind: repo
+  source: tenzu-back
+  docs_path: docs/agent/api/repo
+status: current
+evidence_mode: observed
+last_validated: '2026-12-02'
+owners:
+  primary: student refactor team (refactor/story-status-policy)
+  source_of_truth: true
+depends_on:
+  artifacts:
+  - repo:tenzu-back.contracts
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:guide.service
+  kind: code
+  path: src/stories/stories/services/__init__.py
+  symbol: _validate_and_process_values_to_update
+  command: null
+  observation: All create/update status decisions now flow through status_policy; new cases must be added there
+    and to the matrix.
+  confidence: high
+- id: ev:guide.artifacts
+  kind: documentation
+  path: docs/agent/api/repo/invariants.yaml
+  symbol: invariants
+  command: null
+  observation: Invariants carry IDs, enforcement points and evidence so changes can cite them.
+  confidence: high
+unknowns: []
+change_workflows:
+- id: change:add-status-rule
+  when: changing what transitions are allowed
+  steps:
+  - update invariants.yaml
+  - extend status_policy
+  - add matrix cases + oracle case
+  - add service/API contract test
+  - run pure tests and matrix
+  forbidden:
+  - editing existing tests to fit the new behaviour
+  - weakening an invariant without an ADR
+- id: change:touch-update-story
+  when: modifying update_story
+  steps:
+  - keep repository filters unchanged
+  - preserve exception types/messages
+  - run test_services.py unmodified
+  - run the matrix
+  forbidden:
+  - moving statuses.all() before the workflow comparison
+  - dropping the version check
+- id: change:add-endpoint
+  when: adding a story endpoint
+  steps:
+  - add validator
+  - call an existing service
+  - add API contract test
+  - document the flow in data-flow.yaml
+  forbidden:
+  - calling repositories from api modules
+routing:
+  status transition rules: src/stories/stories/status_policy.py + docs/agent/api/repo/invariants.yaml
+  HTTP errors: src/configurations/api.py + contracts.yaml
+  story persistence: src/stories/stories/repositories.py
+  workflow/status model: src/workflows/models.py
+doc_update_rules:
+- Every behaviour change cites an invariant or contract ID in the commit message.
+- If a rule becomes unenforced, mark the invariant stale and add an ADR; never silently edit it.
+- New evidence must reference a path and symbol, not a prose claim.
+checklists:
+- id: checklist:before-refactor
+  items:
+  - tests exist and pass
+  - matrix passes
+  - scope declared in REFACTOR-SCOPE.md
+- id: checklist:before-merge
+  items:
+  - legacy tests unmodified
+  - policy tests updated
+  - matrix verdict PASS
+  - invariants.yaml diff reviewed
+  - no unrelated files

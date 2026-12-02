@@ -1,0 +1,148 @@
+schema_version: '1.0'
+artifact: architecture
+artifact_id: repo:tenzu-back.architecture
+scope:
+  id: scope:repo/tenzu-back
+  kind: repo
+  source: tenzu-back
+  docs_path: docs/agent/api/repo
+status: current
+evidence_mode: observed
+last_validated: '2026-12-02'
+owners:
+  primary: student refactor team (refactor/story-status-policy)
+  source_of_truth: true
+depends_on:
+  artifacts:
+  - repo:tenzu-back.inventory
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:arch.layers
+  kind: code
+  path: src/stories/stories/services/__init__.py
+  symbol: create_story
+  command: null
+  observation: The stories app separates api/ (ninja routers + validators), services/ (orchestration and rules),
+    repositories/ (ORM queries) and models/.
+  confidence: high
+- id: ev:arch.async
+  kind: code
+  path: src/stories/stories/services/__init__.py
+  symbol: update_story
+  command: null
+  observation: Service functions are async and await repositories; django-ninja async endpoints call them directly.
+  confidence: high
+- id: ev:arch.events
+  kind: code
+  path: src/stories/stories/services/__init__.py
+  symbol: emit_event_when_story_is_updated
+  command: null
+  observation: State changes emit channel events and notifications after the repository write.
+  confidence: high
+- id: ev:arch.errors
+  kind: code
+  path: src/configurations/api.py
+  symbol: tenzu_service_exception_handler
+  command: null
+  observation: TenzuServiceException is translated to HTTP 400 with a stable error envelope; pydantic errors become
+    422.
+  confidence: high
+unknowns: []
+architecture:
+  style: modular monolith, layered per Django app (api -> services -> repositories -> models), asynchronous request
+    handling
+  style_rationale: Keeps a single deployable while allowing per-domain boundaries; the service layer is the only
+    place where cross-aggregate rules (story + workflow) live.
+  alternatives_considered:
+  - 'microservices per aggregate (rejected: operational overhead for a small team)'
+  - 'fat serializers / active-record models (rejected: rules become implicit and hard to test)'
+  - 'database-only enforcement of status coherence (rejected for now: migration risk and poor error messages)'
+  boundaries:
+  - stories owns Story and its lifecycle; workflows owns Workflow/WorkflowStatus; projects owns membership and permissions
+  - stories services may read workflows repositories but must not write workflow rows
+  - HTTP concerns (status codes, pydantic validation) stay in api/
+  reliability_expectations:
+    availability_target: null
+    degradation_strategy: notifications and channel events are best-effort and run after the repository write; a
+      notification failure must not roll back the story change
+    recovery_strategy: optimistic concurrency via Story.version; a stale write raises UpdatingStoryWithWrongVersionError
+      and the client retries with a fresh version
+    backup_or_failover: PostgreSQL backups are handled by the deployment, out of scope for this refactor
+  observability_expectations:
+    logs: Django logging for service failures; no dedicated story-transition metric
+    metrics: null
+    traces: null
+    alerts: null
+  security_assumptions:
+  - project permissions are checked in the API layer before services run
+  - workflow/status identifiers are never trusted to belong to the path project without a filtered query
+components:
+- id: component:stories-api
+  paths:
+  - src/stories/stories/api
+  responsibility: HTTP endpoints, request validators, response schemas
+- id: component:stories-services
+  paths:
+  - src/stories/stories/services/__init__.py
+  - src/stories/stories/status_policy.py
+  responsibility: story orchestration, status transition rules, notifications/events
+- id: component:stories-repositories
+  paths:
+  - src/stories/stories/repositories.py
+  responsibility: ORM queries and persistence
+- id: component:workflows
+  paths:
+  - src/workflows
+  responsibility: workflow and ordered status definitions
+- id: component:projects
+  paths:
+  - src/projects
+  responsibility: projects, memberships, permission checks
+- id: component:commons
+  paths:
+  - src/commons
+  responsibility: base models, exceptions, ordering helpers
+dependency_direction:
+  allowed:
+  - api -> services
+  - services -> repositories
+  - services -> models
+  - repositories -> models
+  - any -> commons/base
+  forbidden:
+  - repositories -> services
+  - models -> services
+  - api -> repositories (bypassing services)
+  - stories -> workflows models writes
+  notes: Cross-aggregate reads go through the other app's repositories, never through its models directly when a
+    service exists.
+execution_flows:
+- id: flow:update-story-status
+  entry: PATCH /projects/{project_id}/stories/{ref}
+  path:
+  - api validator
+  - update_story
+  - _validate_and_process_values_to_update
+  - status_policy.plan_update
+  - stories_repositories.update_story
+  - events/notifications
+- id: flow:create-story
+  entry: POST /workflows/{workflow_id}/stories
+  path:
+  - api validator
+  - create_story
+  - workflows_repositories.get_workflow_status
+  - status_policy.plan_creation
+  - stories_repositories.create_story
+side_effect_boundaries:
+- side_effect: story-updated channel event
+  owner: stories_events
+  notes: emitted after a successful write, includes changed attribute names
+- side_effect: notifications
+  owner: stories_notifications
+  notes: workflow changes notify with both workflow and status names; status-only changes notify with the status
+    name
+- side_effect: order recalculation
+  owner: services._calculate_next_order
+  notes: DEFAULT_ORDER_OFFSET + latest order in the destination status

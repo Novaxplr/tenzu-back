@@ -1,0 +1,110 @@
+schema_version: '1.0'
+artifact: risk_register
+artifact_id: repo:tenzu-back.risks
+scope:
+  id: scope:repo/tenzu-back
+  kind: repo
+  source: tenzu-back
+  docs_path: docs/agent/api/repo
+status: current
+evidence_mode: observed
+last_validated: '2026-12-02'
+owners:
+  primary: student refactor team (refactor/story-status-policy)
+  source_of_truth: true
+depends_on:
+  artifacts:
+  - repo:tenzu-back.contracts
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:risk.db
+  kind: code
+  path: src/stories/stories/models.py
+  symbol: Story.status
+  command: null
+  observation: No DB constraint enforces story.status.workflow_id == story.workflow_id; corrupt rows are possible
+    if a caller bypasses the service.
+  confidence: high
+- id: ev:risk.test-gap
+  kind: test
+  path: src/tests/stories/stories/test_api.py
+  symbol: test_update_story_workflow
+  command: null
+  observation: The workflow-change API test asserts only status_code == 200, not the landing status.
+  confidence: high
+- id: ev:risk.fixtures
+  kind: test
+  path: src/tests/stories/stories/test_services.py
+  symbol: test_validate_and_process_values_to_update_ok_with_status_not_empty
+  command: null
+  observation: Service tests mock repository returns with status objects from unrelated workflow fixtures, so the
+    policy must trust resolved rows to stay compatible.
+  confidence: high
+- id: ev:risk.reorder
+  kind: code
+  path: src/stories/stories/services/__init__.py
+  symbol: reorder_stories
+  command: null
+  observation: Reorder has its own status-membership query and error message; a future change could diverge from
+    update/create.
+  confidence: medium
+unknowns: []
+risks:
+- id: risk:status-coherence-db
+  title: Story.status can point to a status of another workflow at the database level
+  severity: high
+  confidence: high
+  status: accepted
+  evidence_refs:
+  - ev:risk.db
+  affected_refs:
+  - invariant:status.belongs-to-workflow
+  recommended_action: Keep service filters as the enforcement point; consider a composite FK/check constraint in
+    a separate migration with a data-cleanup plan.
+  mitigation_refs:
+  - contract:story.update-transition
+- id: risk:workflow-landing-test-gap
+  title: Existing API test does not assert the landing status after a workflow change
+  severity: medium
+  confidence: high
+  status: mitigated
+  evidence_refs:
+  - ev:risk.test-gap
+  affected_refs:
+  - invariant:workflow.landing-first
+  recommended_action: Added test_status_api_contract.py::test_patch_workflow_lands_on_first_status.
+  test_refs:
+  - src/tests/stories/stories/test_status_api_contract.py
+- id: risk:fixture-realism
+  title: Service-test fixtures do not model FK coherence, encouraging over-strict policy guards
+  severity: medium
+  confidence: high
+  status: accepted
+  evidence_refs:
+  - ev:risk.fixtures
+  affected_refs:
+  - contract:story.update-transition
+  recommended_action: Document that repository filters are the trust boundary; add DB-backed contract tests for
+    coherence instead of re-checking mocked objects.
+- id: risk:duplicate-status-rule
+  title: Status-membership logic exists in create, update and reorder
+  severity: medium
+  confidence: high
+  status: open
+  evidence_refs:
+  - ev:risk.reorder
+  affected_refs:
+  - component:stories-services
+  recommended_action: 'Follow-up: route reorder through status_policy after this MR, with its own differential cases.'
+- id: risk:no-transition-graph
+  title: The codebase does not restrict which statuses may follow which (no transition graph)
+  severity: low
+  confidence: high
+  status: accepted
+  evidence_refs:
+  - ev:risk.db
+  affected_refs:
+  - invariant:status.belongs-to-workflow
+  recommended_action: Do not invent restrictions in this refactor; the contract is membership and no-op semantics
+    only.

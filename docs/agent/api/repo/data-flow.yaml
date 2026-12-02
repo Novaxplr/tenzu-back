@@ -1,0 +1,104 @@
+schema_version: '1.0'
+artifact: data_flow
+artifact_id: repo:tenzu-back.data-flow
+scope:
+  id: scope:repo/tenzu-back
+  kind: repo
+  source: tenzu-back
+  docs_path: docs/agent/api/repo
+status: current
+evidence_mode: observed
+last_validated: '2026-12-02'
+owners:
+  primary: student refactor team (refactor/story-status-policy)
+  source_of_truth: true
+depends_on:
+  artifacts:
+  - repo:tenzu-back.data-model
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:flow.patch
+  kind: code
+  path: src/stories/stories/api/__init__.py
+  symbol: update_story
+  command: null
+  observation: PATCH accepts a partial payload, rejects supplying both statusId and workflowId at validation time,
+    then calls update_story.
+  confidence: high
+- id: ev:flow.service
+  kind: code
+  path: src/stories/stories/services/__init__.py
+  symbol: _validate_and_process_values_to_update
+  command: null
+  observation: The service pops status_id/workflow_id, performs exactly one filtered lookup, computes status+order,
+    and returns the update dict.
+  confidence: high
+- id: ev:flow.notify
+  kind: code
+  path: src/stories/stories/services/__init__.py
+  symbol: notify_when_story_workflow_change
+  command: null
+  observation: Workflow changes notify with workflow and status; status-only changes take the elif branch.
+  confidence: high
+unknowns: []
+flows:
+- id: flow:update-status
+  trigger: PATCH /projects/{project_id}/stories/{ref} with statusId
+  inputs:
+  - project_id
+  - ref
+  - version
+  - statusId
+  steps:
+  - UpdateStoryValidator validates the payload and B64UUID decoding
+  - permission check on the project
+  - update_story loads the story and calls the policy
+  - 'workflows_repositories.get_workflow_status(status_id, filters={workflow_id: story.workflow_id})'
+  - status_policy.plan_update decides accepted/no-op/rejected
+  - stories_repositories.update_story writes status and recalculated order
+  - story-updated event and status notification
+  outputs:
+  - StoryDetailSerializer
+  - channel event
+  - notification
+  error_states:
+  - 400 invalid-status-error
+  - 400 updating-story-with-wrong-version-error
+  - 422 validation-error
+  - 403 permission denied
+  trust_boundaries:
+  - status id is untrusted; the repository filter scopes it to the story workflow
+  - version protects against concurrent writes
+  sensitive_data:
+  - none beyond project membership
+  risk_refs:
+  - risk:status-coherence-db
+- id: flow:update-workflow
+  trigger: PATCH /projects/{project_id}/stories/{ref} with workflowId
+  inputs:
+  - project_id
+  - ref
+  - version
+  - workflowId
+  steps:
+  - validator rejects payloads containing both ids
+  - update_story loads the story
+  - workflows_repositories.get_workflow(filters={project_id, id}, prefetch_related=['statuses'])
+  - status_policy.plan_update selects the first prefetched status
+  - update writes workflow, status and order
+  - notification includes both workflow and status names
+  outputs:
+  - StoryDetailSerializer
+  - channel event
+  - notification
+  error_states:
+  - 400 invalid-workflow-error
+  - 400 workflow-has-not-statuses-error
+  - 400 updating-story-with-wrong-version-error
+  trust_boundaries:
+  - workflow id scoped by project_id filter
+  - statuses are read from the prefetched reverse manager
+  sensitive_data: []
+  risk_refs:
+  - risk:workflow-landing-test-gap

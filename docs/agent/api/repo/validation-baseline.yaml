@@ -1,0 +1,82 @@
+schema_version: '1.0'
+artifact: validation_baseline
+artifact_id: repo:tenzu-back.validation
+scope:
+  id: scope:repo/tenzu-back
+  kind: repo
+  source: tenzu-back
+  docs_path: docs/agent/api/repo
+status: current
+evidence_mode: observed
+last_validated: '2026-12-02'
+owners:
+  primary: student refactor team (refactor/story-status-policy)
+  source_of_truth: true
+depends_on:
+  artifacts:
+  - repo:tenzu-back.testing
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:val.pure-run
+  kind: command
+  path: src/tests/stories/stories/test_status_policy.py
+  symbol: null
+  command: python -m pytest -c validation/pytest-pure.ini --noconftest src/tests/stories/stories/test_status_policy.py
+  observation: 21 pure policy tests pass with python -m pytest -c validation/pytest-pure.ini --noconftest.
+  confidence: high
+- id: ev:val.matrix-run
+  kind: command
+  path: validation/status_policy_matrix.py
+  symbol: main
+  command: python validation/status_policy_matrix.py
+  observation: 21/21 differential cases match and 6/6 mutants are killed against the 97e8d27 oracle.
+  confidence: high
+- id: ev:val.report
+  kind: artifact
+  path: validation/artifacts/status-policy-baseline.json
+  symbol: null
+  command: null
+  observation: Machine-readable report records git commit, policy sha256, every case outcome and mutant verdict.
+  confidence: high
+- id: ev:val.ci
+  kind: config
+  path: INSTALL.md
+  symbol: task test
+  command: null
+  observation: The only supported full-suite command requires the Docker dev environment.
+  confidence: medium
+unknowns: []
+commands:
+- id: command:baseline-pure
+  command: python -m pytest -c validation/pytest-pure.ini --noconftest src/tests/stories/stories/test_status_policy.py
+  purpose: fast equivalence check of the policy, no Django
+  expected: 21 passed
+  evidence_ref: ev:val.pure-run
+- id: command:baseline-matrix
+  command: python validation/status_policy_matrix.py
+  purpose: differential comparison plus mutation score
+  expected: 21/21 cases match; 6/6 mutants killed
+  evidence_ref: ev:val.matrix-run
+- id: command:ci-story-tests
+  command: pytest src/tests/stories -q
+  purpose: legacy service/api tests plus new contract tests
+  expected: all pass (requires PostgreSQL)
+  notes: Not executed locally; run via task test in Docker.
+- id: command:ci-api-contract
+  command: pytest src/tests/stories/stories/test_status_api_contract.py -q
+  purpose: HTTP-level contract and invariant sweep
+  expected: 7 passed (requires PostgreSQL)
+blockers:
+- blocker: no PostgreSQL/Docker in the local student environment
+  impact: django_db tests are written but unexecuted locally
+  workaround: pure policy tests + differential matrix run offline; CI job runs the DB tests
+- blocker: src/tests/conftest.py imports Django at collection time
+  impact: pure tests need --noconftest
+  workaround: validation/pytest-pure.ini sets pythonpath and disables cacheprovider
+recommended_order:
+- run the pure policy tests
+- run the differential matrix and inspect the JSON report
+- run the service-level contract tests (no DB)
+- run the API contract tests in the Docker/CI environment
+- run the untouched legacy story tests as the regression gate

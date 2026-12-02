@@ -1,0 +1,119 @@
+schema_version: '1.0'
+artifact: invariants
+artifact_id: repo:tenzu-back.invariants
+scope:
+  id: scope:repo/tenzu-back
+  kind: repo
+  source: tenzu-back
+  docs_path: docs/agent/api/repo
+status: current
+evidence_mode: observed
+last_validated: '2026-12-02'
+owners:
+  primary: student refactor team (refactor/story-status-policy)
+  source_of_truth: true
+depends_on:
+  artifacts:
+  - repo:tenzu-back.data-model
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:inv.both
+  kind: code
+  path: src/stories/stories/services/__init__.py
+  symbol: _raise_transition_rejection
+  command: null
+  observation: BOTH_STATUS_AND_WORKFLOW maps to InvalidStatusError("Can't set workflow_id and status_id at the same
+    time.").
+  confidence: high
+- id: ev:inv.filter
+  kind: code
+  path: src/stories/stories/services/__init__.py
+  symbol: _validate_and_process_values_to_update
+  command: null
+  observation: Status lookups are filtered by workflow_id and workflow lookups by project_id; the policy is only
+    given rows that passed those filters.
+  confidence: high
+- id: ev:inv.noop
+  kind: code
+  path: src/stories/stories/services/__init__.py
+  symbol: _validate_and_process_values_to_update
+  command: null
+  observation: Same status or same workflow writes neither status nor order.
+  confidence: high
+- id: ev:inv.landing
+  kind: code
+  path: src/stories/stories/services/__init__.py
+  symbol: _validate_and_process_values_to_update
+  command: null
+  observation: Workflow change writes statuses[0] and order = DEFAULT_ORDER_OFFSET + latest order.
+  confidence: high
+- id: ev:inv.db
+  kind: code
+  path: src/stories/stories/models.py
+  symbol: Story.status
+  command: null
+  observation: No CheckConstraint/UniqueConstraint links Story.status.workflow_id to Story.workflow_id; the rule
+    is not enforced by the database.
+  confidence: high
+- id: ev:inv.reorder
+  kind: code
+  path: src/stories/stories/services/__init__.py
+  symbol: reorder_stories
+  command: null
+  observation: Reorder independently re-checks that the target status exists in the project/workflow; this duplicate
+    rule is out of scope but documented.
+  confidence: high
+unknowns: []
+invariants:
+- id: invariant:status.single-target
+  statement: A single update supplies either status_id or workflow_id, never both (truthy values).
+  enforcement: status_policy.classify_request + _raise_transition_rejection; API validator also returns 422
+  error: 'InvalidStatusError: Can''t set workflow_id and status_id at the same time.'
+  evidence:
+  - ev:inv.both
+  status: enforced
+- id: invariant:status.belongs-to-workflow
+  statement: For any persisted story, story.status.workflow_id == story.workflow_id.
+  enforcement: service filters (get_workflow_status by workflow_id); no database constraint
+  error: 'InvalidStatusError: The provided status is not valid.'
+  evidence:
+  - ev:inv.filter
+  - ev:inv.db
+  status: enforced-by-service
+- id: invariant:workflow.same-project
+  statement: A story can only move to a workflow of its own project.
+  enforcement: get_workflow(filters={project_id, id})
+  error: 'InvalidWorkflowError: The provided workflow is not valid.'
+  evidence:
+  - ev:inv.filter
+  status: enforced-by-service
+- id: invariant:workflow.has-statuses
+  statement: A workflow that receives a story must have at least one status.
+  enforcement: status_policy.plan_update WORKFLOW_HAS_NO_STATUSES
+  error: 'WorkflowHasNotStatusesError: The provided workflow hasn''t any statuses.'
+  evidence:
+  - ev:inv.landing
+  status: enforced
+- id: invariant:status.noop
+  statement: 'Selecting the current status, or the current workflow, is a no-op: status and order are not rewritten.'
+  enforcement: status_policy.plan_update returns status_changed/workflow_changed False
+  error: none (accepted)
+  evidence:
+  - ev:inv.noop
+  status: enforced
+- id: invariant:workflow.landing-first
+  statement: Changing workflow lands the story on the first status ordered by (order, name) of the target workflow.
+  enforcement: status_policy.plan_update uses resolved_workflow.statuses[0]
+  error: none
+  evidence:
+  - ev:inv.landing
+  status: enforced
+- id: invariant:status.order-monotonic
+  statement: A status change assigns order = DEFAULT_ORDER_OFFSET + latest order in the destination status (or the
+    offset alone when empty).
+  enforcement: services._calculate_next_order
+  error: none
+  evidence:
+  - ev:inv.landing
+  status: enforced

@@ -354,6 +354,14 @@ tenzu-back-portal/
 # test reports
 src/*-report.xml
 
+# refactor workspace (generator scripts and scratch), logs under validation are evidence
+.tmp/
+!validation/artifacts/*.log
+validation/pytest-cache-files-*/
+validation/__pycache__/
+# generated on every matrix run; the results are recorded in matrix.log/JSON
+validation/artifacts/mutants/
+
 #AI
 .junie/
 .claude/

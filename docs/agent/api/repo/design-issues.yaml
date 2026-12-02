@@ -1,0 +1,75 @@
+schema_version: '1.0'
+artifact: design_issues
+artifact_id: repo:tenzu-back.design-issues
+scope:
+  id: scope:repo/tenzu-back
+  kind: repo
+  source: tenzu-back
+  docs_path: docs/agent/api/repo
+status: current
+evidence_mode: observed
+last_validated: '2026-12-02'
+owners:
+  primary: student refactor team (refactor/story-status-policy)
+  source_of_truth: true
+depends_on:
+  artifacts:
+  - repo:tenzu-back.contracts
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:issue.duplication
+  kind: code
+  path: src/stories/stories/services/__init__.py
+  symbol: create_story
+  command: null
+  observation: create_story validates status membership inline, while update_story has a second copy and reorder_stories
+    a third.
+  confidence: high
+- id: ev:issue.implicit
+  kind: code
+  path: src/stories/stories/services/__init__.py
+  symbol: _validate_and_process_values_to_update
+  command: null
+  observation: Before this refactor the decision rules were an if/elif block interleaved with repository calls,
+    so they could not be tested without mocks.
+  confidence: high
+- id: ev:issue.db
+  kind: code
+  path: src/stories/stories/models.py
+  symbol: Story
+  command: null
+  observation: The model cannot express the status/workflow coherence rule; only the service layer knows it.
+  confidence: high
+unknowns: []
+issues:
+- id: issue:implicit-status-policy
+  title: Status transition rules are implicit in service control flow
+  severity: medium
+  status: resolved
+  description: The if/elif block mixed lookup, decision and error translation.
+  resolution: Extracted status_policy.plan_update/plan_creation; service keeps lookups and error mapping.
+  evidence:
+  - ev:issue.implicit
+- id: issue:duplicated-status-rule
+  title: Status membership is checked in three places
+  severity: medium
+  status: partially-resolved
+  description: create/update now share the policy; reorder still has its own query and message.
+  resolution: Follow-up MR to route reorder through the policy.
+  evidence:
+  - ev:issue.duplication
+- id: issue:no-db-constraint
+  title: No database-level coherence constraint for Story.status/Story.workflow
+  severity: high
+  status: accepted
+  description: A composite FK or check constraint would require a migration and data cleanup; out of scope.
+  evidence:
+  - ev:issue.db
+- id: issue:test-fixture-drift
+  title: Service tests use unrelated workflow objects for statuses
+  severity: low
+  status: accepted
+  description: Compatibility requires the policy to trust resolved rows; realism belongs to DB-backed tests.
+  evidence:
+  - ev:issue.implicit

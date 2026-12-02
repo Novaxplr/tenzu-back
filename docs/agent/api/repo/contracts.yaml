@@ -1,0 +1,98 @@
+schema_version: '1.0'
+artifact: contracts
+artifact_id: repo:tenzu-back.contracts
+scope:
+  id: scope:repo/tenzu-back
+  kind: repo
+  source: tenzu-back
+  docs_path: docs/agent/api/repo
+status: current
+evidence_mode: observed
+last_validated: '2026-12-02'
+owners:
+  primary: student refactor team (refactor/story-status-policy)
+  source_of_truth: true
+depends_on:
+  artifacts:
+  - repo:tenzu-back.invariants
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:ctr.errors
+  kind: code
+  path: src/configurations/api.py
+  symbol: tenzu_service_exception_handler
+  command: null
+  observation: Service exceptions return HTTP 400 {error:{code:'bad-request', detail:<kebab-class>, msg:<message>}}.
+  confidence: high
+- id: ev:ctr.validator
+  kind: code
+  path: src/stories/stories/api/validators.py
+  symbol: UpdateStoryValidator.status_or_workflow
+  command: null
+  observation: Supplying both statusId and workflowId fails pydantic validation with HTTP 422 before the service
+    runs.
+  confidence: high
+- id: ev:ctr.policy
+  kind: code
+  path: src/stories/stories/status_policy.py
+  symbol: plan_update
+  command: null
+  observation: The policy returns a TransitionPlan with rejection reasons that the service maps back to historical
+    exception types and messages.
+  confidence: high
+- id: ev:ctr.api-tests
+  kind: test
+  path: src/tests/stories/stories/test_api.py
+  symbol: test_update_story
+  command: null
+  observation: Existing API tests cover 200/400/403/422 paths but do not assert the landing status of a workflow
+    change.
+  confidence: high
+unknowns: []
+contracts:
+- id: contract:http.error-envelope
+  kind: http
+  summary: Domain failures are HTTP 400 with a stable kebab-case detail and human msg.
+  owner: configurations.api
+  consumers:
+  - web client
+  - API tests
+  compatibility: 'Frozen: error.detail values are asserted by tests and clients.'
+  failure_semantics: pydantic validation failures are HTTP 422 with code=validation-error.
+- id: contract:story.create-status
+  kind: service
+  summary: Creating a story requires a status id that resolves inside the path workflow; otherwise InvalidStatusError
+    400.
+  owner: stories.services.create_story
+  consumers:
+  - stories api
+  - tests
+  failure_semantics: InvalidStatusError('The provided status is not valid.') chained from WorkflowStatus.DoesNotExist.
+- id: contract:story.update-transition
+  kind: service
+  summary: update_story accepts a status move in the current workflow, a workflow move within the project, a no-op,
+    or rejects with InvalidStatusError/InvalidWorkflowError/WorkflowHasNotStatusesError.
+  owner: stories.services.update_story
+  consumers:
+  - stories api
+  - notifications
+  - tests
+  compatibility: Messages and types must remain byte-identical to 97e8d27.
+- id: contract:story.workflow-landing
+  kind: behaviour
+  summary: A workflow change persists the first status of the target workflow (order, then name) and recalculates
+    order.
+  owner: stories.services
+  consumers:
+  - web client
+  - events
+  - notifications
+- id: contract:story.reorder-status-scope
+  kind: service
+  summary: Reorder validates that the target status belongs to the project/workflow before moving stories; kept
+    unchanged and out of scope.
+  owner: stories.services.reorder_stories
+  consumers:
+  - stories api
+  compatibility: Not modified by this refactor.

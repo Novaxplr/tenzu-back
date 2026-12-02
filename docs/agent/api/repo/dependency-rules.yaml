@@ -1,0 +1,109 @@
+schema_version: '1.0'
+artifact: dependency_rules
+artifact_id: repo:tenzu-back.dependency-rules
+scope:
+  id: scope:repo/tenzu-back
+  kind: repo
+  source: tenzu-back
+  docs_path: docs/agent/api/repo
+status: current
+evidence_mode: observed
+last_validated: '2026-12-02'
+owners:
+  primary: student refactor team (refactor/story-status-policy)
+  source_of_truth: true
+depends_on:
+  artifacts:
+  - repo:tenzu-back.architecture
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:dep.api
+  kind: code
+  path: src/stories/stories/api/__init__.py
+  symbol: update_story
+  command: null
+  observation: The stories API module imports services and validators, never repositories directly.
+  confidence: high
+- id: ev:dep.service
+  kind: code
+  path: src/stories/stories/services/__init__.py
+  symbol: update_story
+  command: null
+  observation: The service imports both stories_repositories and workflows_repositories plus the pure status_policy
+    module.
+  confidence: high
+- id: ev:dep.policy
+  kind: code
+  path: src/stories/stories/status_policy.py
+  symbol: null
+  command: null
+  observation: status_policy imports only stdlib (dataclasses, enum, uuid), which is what makes the differential
+    harness possible.
+  confidence: high
+unknowns: []
+layers:
+- name: api
+  paths:
+  - src/stories/stories/api
+  - src/stories/stories/serializers.py
+  - src/stories/stories/serializers
+- name: services
+  paths:
+  - src/stories/stories/services/__init__.py
+  - src/stories/stories/status_policy.py
+- name: repositories
+  paths:
+  - src/stories/stories/repositories.py
+  - src/workflows/repositories.py
+- name: models
+  paths:
+  - src/stories/stories/models.py
+  - src/workflows/models.py
+rules:
+- id: rule:no-api-repository
+  statement: api modules must not import repositories; they call services.
+  status: observed
+  evidence:
+  - ev:dep.api
+- id: rule:policy-pure
+  statement: status_policy must not import Django or any project app; it receives plain refs.
+  status: enforced
+  evidence:
+  - ev:dep.policy
+- id: rule:cross-aggregate-read
+  statement: stories services read workflows through workflows.repositories, not through workflows.models directly.
+  status: observed
+  evidence:
+  - ev:dep.service
+- id: rule:no-cross-aggregate-write
+  statement: stories services must not write workflow/status rows.
+  status: observed
+  evidence:
+  - ev:dep.service
+allowed_dependencies:
+- from: api
+  to:
+  - services
+  - serializers
+  - validators
+- from: services
+  to:
+  - repositories
+  - models
+  - status_policy
+  - events
+  - notifications
+- from: repositories
+  to:
+  - models
+- from: status_policy
+  to: []
+violations: []
+coupling_hotspots:
+- path: src/stories/stories/services/__init__.py
+  reason: create_story, update_story and reorder_stories each encode a variant of the status-membership rule.
+  risk: rules drift apart
+- path: src/stories/stories/services/__init__.py
+  reason: notifications and events are emitted inline with the state change.
+  risk: hard to test side effects in isolation
