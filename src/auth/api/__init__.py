@@ -17,7 +17,6 @@
 #
 # You can contact BIRU at ask@biru.sh
 import logging
-from urllib.parse import parse_qs, urlparse
 
 from allauth.core.exceptions import ImmediateHttpResponse
 from allauth.headless.internal.sessionkit import session_store
@@ -39,7 +38,7 @@ from auth.api.validators import (
 )
 from auth.decorators import add_allauth_properties
 from auth.serializers import AuthConfigSerializer, AuthSocialSignupError
-from auth.services import get_auth_config
+from auth.services import get_auth_config, serialize_social_signup_response
 from base.serializers import BaseDataSchema
 from commons.exceptions import api as ex
 from commons.exceptions.api.errors import (
@@ -169,12 +168,7 @@ def continue_signup_to_provider(
                 "Unexpected user state, probably an attempt to login to an existing user account using an untrusted email from provider"
             )
         raise ValueError(response)
-    result = {
-        key: value[0] for key, value in parse_qs(urlparse(response.url).query).items()
-    }
-    if "access" in result:
-        return TokenObtainPairOutputSchema.model_validate(result)
-    return AuthSocialSignupError.model_validate(result)
+    return serialize_social_signup_response(response.url)
 
 
 def get_provider_or_404(request, provider_id: str) -> Provider:
