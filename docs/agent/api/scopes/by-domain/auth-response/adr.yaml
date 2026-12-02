@@ -8,7 +8,7 @@ scope:
   docs_path: docs/agent/api/scopes/by-domain/auth-response
 status: partial
 evidence_mode: mixed
-last_validated: '2026-12-02T05:37:51.423440+00:00'
+last_validated: '2026-12-02T05:43:50.895316+00:00'
 owners:
   primary: null
   source_of_truth: true
@@ -29,7 +29,7 @@ unknowns:
 adrs:
 - id: adr:extract-response-translation
   title: Keep token schema translation in auth service layer
-  status: proposed
+  status: implemented_agent_verified_student_review_pending
   context: JWT schema module imports ORM; moving it into auth.serializers would expand schema-layer coupling
   decision: Extract current redirect query translation into auth.services.serialize_social_signup_response;
     preserve all parsing and schema validation semantics

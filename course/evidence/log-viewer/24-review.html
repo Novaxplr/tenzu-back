@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><title>机械提取与冻结文件检查</title><style>body{margin:0;padding:30px;background:#f5f6f8;color:#132238;font:16px "Noto Sans CJK SC",sans-serif}h1{margin:0 0 10px;font-size:25px}p{margin:8px 0;font-size:13px}.notice{padding:10px 14px;background:#fff2cf;border-left:4px solid #bf8500}pre{background:white;border:1px solid #ccd4dc;padding:16px;font:12.5px/1.45 "Noto Sans Mono CJK SC",monospace;white-space:pre-wrap;overflow-wrap:anywhere}a{color:#145b92}.hash{font-size:11px;color:#526272}li{margin:12px}</style><h1>机械提取与冻结文件检查</h1><p class="notice">真实保存日志的浏览器查看页。此截图不是终端实时会话；原始命令、时间、退出码与完整日志均保存在交付包。</p><p>源文件：tenzu-back/course/records/24-mechanical-review.log</p><p class="hash">原始字节 SHA-256：60498f5a7a1caf2961c2f7627b4b2e93f033652dee0c13a7a01f835a2b97de5d</p><pre>START 2026-12-02T05:42:44.609252+00:00
+HEAD c7d9e733ba7a35af03022a1abec785d254910650
+CWD /workspace/scratch/b6461dd58e67
+ARGV [&quot;python&quot;, &quot;tenzu-back/course/scripts/review_equivalence.py&quot;]
+{
+  &quot;verdict&quot;: &quot;pass&quot;,
+  &quot;baseline_commit&quot;: &quot;7b64738e95ee4142b884acc1396a5a87bd381d6b&quot;,
+  &quot;checks&quot;: [
+    &quot;API side-effect prefix AST unchanged&quot;,
+    &quot;Moved translation AST identical except response.url -&gt; redirect_url&quot;,
+    &quot;Baseline tests byte-for-byte unchanged&quot;,
+    &quot;Protected invariant YAML byte-for-byte unchanged&quot;,
+    &quot;Exactly two production files differ&quot;
+  ],
+  &quot;reviewer&quot;: &quot;Automated AST and hash checks executed by same Codex agent; no independent human approval claimed&quot;
+}
+
+END 2026-12-02T05:42:44.660980+00:00
+EXIT_CODE 0
+</pre><p><a href="index.html">返回证据索引</a></p>

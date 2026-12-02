@@ -8,7 +8,7 @@ scope:
   docs_path: docs/agent/api/scopes/by-domain/auth-response
 status: partial
 evidence_mode: mixed
-last_validated: '2026-12-02T05:37:51.423440+00:00'
+last_validated: '2026-12-02T05:43:50.895316+00:00'
 owners:
   primary: null
   source_of_truth: true
@@ -34,6 +34,9 @@ issues:
   recommended_action: Extract behavior unchanged into existing auth.services module
   evidence_refs:
   - ev:design-issues-source
+  status: addressed
+  notes: Retained because live ADR references the design issue; actual refactor is verified by AST and
+    HTTP corpus.
 - id: issue:integration-environment
   kind: validation_gap
   summary: Official Docker stack and PostgreSQL suite not yet available in cloud

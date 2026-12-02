@@ -8,7 +8,7 @@ scope:
   docs_path: docs/agent/api/repo
 status: partial
 evidence_mode: mixed
-last_validated: '2026-12-02T05:37:51.423440+00:00'
+last_validated: '2026-12-02T05:43:50.895316+00:00'
 owners:
   primary: null
   source_of_truth: true
@@ -61,7 +61,8 @@ commands:
   command: python course/scripts/compare_responses.py course/records/before.jsonl course/records/after.jsonl
 - id: command:lint
   cwd: .
-  command: ruff check src/auth/api/__init__.py src/auth/services/__init__.py src/tests/auth/test_response_contracts.py
+  command: ruff check --isolated --select E4,E7,E9,F src/auth/api/__init__.py src/auth/services/__init__.py
+    src/tests/auth/test_response_contracts.py
 external_boundaries:
 - PostgreSQL ORM
 - django-allauth session/signup implementation

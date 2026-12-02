@@ -1,0 +1,8 @@
+START 2026-12-02T05:41:15.313128+00:00
+HEAD 7b64738e95ee4142b884acc1396a5a87bd381d6b
+CWD /workspace/scratch/b6461dd58e67
+ARGV ["python", "tenzu-back/course/scripts/compare_responses.py", "tenzu-back/course/records/before.jsonl", "tenzu-back/course/records/after.jsonl"]
+{"verdict": "equal", "cases": 22, "status_differences": 0, "json_differences": 0}
+
+END 2026-12-02T05:41:15.366823+00:00
+EXIT_CODE 0

@@ -8,7 +8,7 @@ scope:
   docs_path: docs/agent/api/scopes/by-domain/auth-response
 status: partial
 evidence_mode: mixed
-last_validated: '2026-12-02T05:37:51.423440+00:00'
+last_validated: '2026-12-02T05:43:50.895316+00:00'
 owners:
   primary: null
   source_of_truth: true
@@ -23,6 +23,13 @@ evidence:
   symbol: null
   command: null
   observation: Source inspected
+  confidence: high
+- id: ev:architecture-service
+  kind: source
+  path: src/auth/services/__init__.py
+  symbol: serialize_social_signup_response
+  command: null
+  observation: Extracted pure translation function called by API
   confidence: high
 unknowns:
 - Student review and teacher acceptance are pending.
@@ -63,7 +70,8 @@ components:
   - ev:architecture-source
 - id: component:auth-service
   path: src/auth/services/__init__.py
-  responsibility: Credential generation and response translation
+  responsibility: Credential generation and pure serialize_social_signup_response translation (separate
+    functions)
   evidence_refs:
   - ev:architecture-source
 - id: component:auth-schema
@@ -89,5 +97,5 @@ side_effect_boundaries:
   - Pending signup cleanup
   - Signup processing
 - component_ref: component:auth-service
-  notes: Proposed parser will perform only URL decoding and schema validation; create_auth_credentials
-    remains stateful
+  notes: serialize_social_signup_response performs only URL decoding and existing schema validation. create_auth_credentials
+    remains stateful and unchanged.

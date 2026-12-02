@@ -1,0 +1,15 @@
+ARGV ["/workspace/scratch/b6461dd58e67/.venv314/bin/python", "-m", "pytest", "-o", "addopts=", "-n", "0", "--ds=tests.settings_test", "tests/auth/test_controlled_weak.py::test_weak_single_value_token", "--tb=short"]
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.1.1, pluggy-1.6.0
+django: version: 6.1.2, settings: tests.settings_test (from option)
+rootdir: /tmp/tenzu-controlled-hizrw200/src
+configfile: pytest.ini
+plugins: django-4.14.0, rerunfailures-16.7, cov-7.1.0, xdist-3.8.0, Faker-40.43.0, anyio-4.15.1, asyncio-1.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 1 item
+
+tests/auth/test_controlled_weak.py .                                     [100%]
+
+============================== 1 passed in 0.05s ===============================
+
+EXIT_CODE 0

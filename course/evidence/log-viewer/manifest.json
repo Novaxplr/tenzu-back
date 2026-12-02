@@ -1,0 +1,65 @@
+[
+  {
+    "slug": "02-install",
+    "title": "已安装课程工作流包",
+    "source": "tenzu-back/course/records/setup/02-install-workflows.typescript",
+    "sha256": "cd02b4a865e13dbc95a3cd0441ece7441e550f0e7ba2c3803e3e36a315b390ea",
+    "screenshot": "02-install.jpg"
+  },
+  {
+    "slug": "14-baseline",
+    "title": "改动生产代码之前的测试基线",
+    "source": "tenzu-back/course/records/14-baseline-final.log",
+    "sha256": "8024e0583a5ed5ba33a69f6828aa4b7dc588b5b2bbe940cd9c62cea3fb2e5b71",
+    "screenshot": "14-baseline.jpg"
+  },
+  {
+    "slug": "17-refactor",
+    "title": "重构之后的同一测试集",
+    "source": "tenzu-back/course/records/17-refactor-contracts.log",
+    "sha256": "75a84a6392c1d1fe6bdef4a38a873aa4d0632035a306ed3acaae681afb66a6fb",
+    "screenshot": "17-refactor.jpg"
+  },
+  {
+    "slug": "18-equivalence",
+    "title": "逐字段响应比较",
+    "source": "tenzu-back/course/records/18-response-equivalence.log",
+    "sha256": "72cec315205d23ae0e4935fbaf5972b1e9de229bc3687d5873e160ed9ef48c02",
+    "screenshot": "18-equivalence.jpg"
+  },
+  {
+    "slug": "21-counterexamples",
+    "title": "受控反例实验",
+    "source": "tenzu-back/course/records/21-controlled-counterexamples.log",
+    "sha256": "e1103afe7391b9dbcb2e901db072acff22cbc700a77c3263b9593d74bc4090d7",
+    "screenshot": "21-counterexamples.jpg"
+  },
+  {
+    "slug": "24-review",
+    "title": "机械提取与冻结文件检查",
+    "source": "tenzu-back/course/records/24-mechanical-review.log",
+    "sha256": "60498f5a7a1caf2961c2f7627b4b2e93f033652dee0c13a7a01f835a2b97de5d",
+    "screenshot": "24-review.jpg"
+  },
+  {
+    "slug": "25-yaml",
+    "title": "结构化 YAML 审计",
+    "source": "tenzu-back/course/records/25-final-yaml-audit.log",
+    "sha256": "ed444db1a5440e0fbd6b51cf1b70d6ac0e124f520e228bb155efcf56fa3439c7",
+    "screenshot": "25-yaml.jpg"
+  },
+  {
+    "slug": "12-db-blocker",
+    "title": "原有数据库集成测试的实际障碍",
+    "source": "tenzu-back/course/records/12-existing-auth-baseline.log",
+    "sha256": "c8394d2e8ca312c8b83986820f113c48332fbf4cd0af31166d037b05adaabbe1",
+    "screenshot": "12-db-blocker.jpg"
+  },
+  {
+    "slug": "05-pi-blocker",
+    "title": "Pi CLI 的实际凭据障碍",
+    "source": "tenzu-back/course/records/setup/05-pi-recon-attempt.typescript",
+    "sha256": "6522a1eceab2e68fb650a08d79d1174cb2e401974567228a035a7035f630de93",
+    "screenshot": "05-pi-blocker.jpg"
+  }
+]

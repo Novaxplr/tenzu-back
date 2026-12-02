@@ -8,7 +8,7 @@ scope:
   docs_path: docs/agent/api/repo
 status: partial
 evidence_mode: mixed
-last_validated: '2026-12-02T05:37:51.423440+00:00'
+last_validated: '2026-12-02T05:43:50.895316+00:00'
 owners:
   primary: null
   source_of_truth: true
@@ -24,18 +24,45 @@ evidence:
   command: null
   observation: Source inspected
   confidence: high
+- id: ev:validation-baseline-results
+  kind: command_log
+  path: course/records/18-response-equivalence.log
+  symbol: null
+  command: python course/scripts/compare_responses.py course/records/before.jsonl course/records/after.jsonl
+  observation: 22 cases equal with zero status/JSON differences
+  confidence: high
 unknowns:
 - Student review and teacher acceptance are pending.
 commands:
 - id: command:contracts-observation
   command_ref: command:contracts
-  status: pending
+  status: passed
+  baseline: 41 passed
+  after: 41 passed
+  before_log: course/records/14-baseline-final.log
+  after_log: course/records/17-refactor-contracts.log
+- id: command:equivalence-observation
+  command_ref: command:equivalence
+  status: passed
+  cases: 22
+  status_differences: 0
+  json_differences: 0
+  log: course/records/18-response-equivalence.log
 - id: command:integration-observation
   command_ref: command:existing-auth
-  status: pending
+  status: blocked
+  result: Existing test_auth_config errors during PostgreSQL setup; connection refused
+  log: course/records/12-existing-auth-baseline.log
+- id: command:lint-observation
+  command_ref: command:lint
+  status: passed_core_rules
+  notes: Core E4/E7/E9/F and production import sorting pass. Broader initial lint reported legacy/style
+    findings; frozen test import grouping warning remains.
 blockers:
-- Official Docker unavailable
-- Pi model provider not configured
+- Official Docker stack unavailable
+- Local PostgreSQL absent; cloud Unix socket creation rejected
+- Pi CLI has no model credentials
+- GitHub browser sign-in/fork pending
 recommended_order:
 - command:contracts
 - command:equivalence

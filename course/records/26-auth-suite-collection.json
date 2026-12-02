@@ -1,0 +1,17 @@
+{
+  "label": "26-auth-suite-collection",
+  "started_at": "2026-12-02T05:43:51.250483+00:00",
+  "finished_at": "2026-12-02T05:43:54.021250+00:00",
+  "argv": [
+    "bash",
+    "tenzu-back/course/scripts/run_tests.sh",
+    "tests/auth",
+    "--collect-only",
+    "-q"
+  ],
+  "cwd": "/workspace/scratch/b6461dd58e67",
+  "head": "c7d9e733ba7a35af03022a1abec785d254910650",
+  "git_status": " M docs/agent/api/repo/repo-inventory.yaml\n M docs/agent/api/repo/validation-baseline.yaml\n M docs/agent/api/scopes/by-domain/auth-response/adr.yaml\n M docs/agent/api/scopes/by-domain/auth-response/architecture.yaml\n M docs/agent/api/scopes/by-domain/auth-response/data-flow.yaml\n M docs/agent/api/scopes/by-domain/auth-response/design-issues.yaml\n M docs/agent/api/scopes/by-domain/auth-response/risk-register.yaml\n M docs/agent/api/scopes/by-domain/auth-response/testing-strategy.yaml\n?? course/records/17-refactor-contracts.json\n?? course/records/18-response-equivalence.json\n?? course/records/19-scoped-lint.json\n?? course/records/20-project-lint.json\n?? course/records/21-controlled-counterexamples.json\n?? course/records/22-core-lint.json\n?? course/records/23-production-imports.json\n?? course/records/24-mechanical-review.json\n?? course/records/25-final-yaml-audit.json\n?? course/records/after.jsonl\n?? course/records/code-review.yaml\n?? course/records/counterexamples/\n?? course/records/refactor-coverage.json\n?? course/records/refactor-junit.xml\n?? course/records/risk-fix.yaml\n?? course/records/setup/\n?? course/records/workflow-package.json\n?? course/scripts/counterexamples.py\n?? course/scripts/review_equivalence.py\n?? course/workflow-prompts/\n",
+  "exit_code": 0,
+  "log_sha256": "4bd56fcf0db9cbbd8911fdf146164a9835b9249b2df02f815444f808bad25655"
+}

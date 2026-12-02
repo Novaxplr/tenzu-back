@@ -1,0 +1,9 @@
+START 2026-12-02T05:42:15.359828+00:00
+HEAD c7d9e733ba7a35af03022a1abec785d254910650
+CWD /workspace/scratch/b6461dd58e67
+ARGV ["python", "tenzu-back/course/scripts/counterexamples.py"]
+{"name": "last-duplicate-wins", "controlled_fault_injection": true, "invariant": "invariant:query-semantics", "weak_exit": 0, "strong_exit": 1, "detected": true}
+{"name": "extra-secret-field", "controlled_fault_injection": true, "invariant": "invariant:field-whitelist", "weak_exit": 0, "strong_exit": 1, "detected": true}
+
+END 2026-12-02T05:42:25.791296+00:00
+EXIT_CODE 0

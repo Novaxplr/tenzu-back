@@ -8,7 +8,7 @@ scope:
   docs_path: docs/agent/api/scopes/by-domain/auth-response
 status: partial
 evidence_mode: mixed
-last_validated: '2026-12-02T05:39:55.956254+00:00'
+last_validated: '2026-12-02T05:43:50.895316+00:00'
 owners:
   primary: null
   source_of_truth: true
@@ -44,8 +44,7 @@ flows:
     action: Keep ImmediateHttpResponse and 424/ValueError mapping
   - order: 4
     component_ref: component:auth-service
-    action: Translate redirect query using contract:social-signup-response; extraction is planned before
-      implementation
+    action: Call serialize_social_signup_response to translate query according to contract:social-signup-response
   outputs:
   - TokenObtainPairOutputSchema or AuthSocialSignupError
   error_states:

@@ -1,0 +1,42 @@
+START 2026-12-02T05:41:37.208837+00:00
+HEAD 7b64738e95ee4142b884acc1396a5a87bd381d6b
+CWD /workspace/scratch/b6461dd58e67/tenzu-back
+ARGV ["ruff", "check", "--isolated", "--select", "E4,E7,E9,F,I", "--config", "src=[\"src\"]", "src/auth/api/__init__.py", "src/auth/services/__init__.py", "src/tests/auth/test_response_contracts.py"]
+I001 [*] Import block is un-sorted or un-formatted
+  --> src/tests/auth/test_response_contracts.py:3:1
+   |
+ 1 |   """Behavior contracts for auth responses; upstream integrations are isolated, schemas are real."""
+ 2 |
+ 3 | / import json
+ 4 | | import os
+ 5 | | from pathlib import Path
+ 6 | | from types import SimpleNamespace
+ 7 | | from unittest.mock import patch
+ 8 | |
+ 9 | | import pytest
+10 | | from allauth.core.exceptions import ImmediateHttpResponse
+11 | | from auth.api import continue_signup_to_provider
+12 | | from auth.api.validators import ProviderContinueSignupValidator
+13 | | from auth.serializers import AuthConfigSerializer, AuthSocialSignupError
+14 | | from django.http import HttpResponse, HttpResponseRedirect, HttpResponseServerError
+15 | | from pydantic import ValidationError
+   | |____________________________________^
+help: Organize imports
+   |
+10 | from allauth.core.exceptions import ImmediateHttpResponse
+11 + from django.http import HttpResponse, HttpResponseRedirect, HttpResponseServerError
+12 + from pydantic import ValidationError
+13 +
+14 | from auth.api import continue_signup_to_provider
+15 | from auth.api.validators import ProviderContinueSignupValidator
+16 | from auth.serializers import AuthConfigSerializer, AuthSocialSignupError
+   - from django.http import HttpResponse, HttpResponseRedirect, HttpResponseServerError
+   - from pydantic import ValidationError
+17 |
+   |
+
+Found 1 error.
+[*] 1 fixable with `--fix`.
+
+END 2026-12-02T05:41:37.239494+00:00
+EXIT_CODE 1

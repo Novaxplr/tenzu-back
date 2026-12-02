@@ -1,0 +1,61 @@
+Script started on 2026-12-02 13:33:47+08:00 [COMMAND="uv pip install --python .venv/bin/python -r tenzu-back/buildrun/docker/tenzu/requirements/devel.txt" <not executed on terminal>]
+Resolved 141 packages in 35ms
+   Building psycopg-c==3.3.6
+   Building python-ldap==3.4.8
+error: Failed to build `psycopg-c==3.3.6`
+  cause: The build backend returned an error
+  cause: Call to `cython_backend.build_wheel` failed (exit status: 1)
+
+         [stdout]
+         running bdist_wheel
+         running build
+         running build_py
+         creating build/lib.linux-x86_64-cpython-312/psycopg_c
+         copying psycopg_c/version.py -> build/lib.linux-x86_64-cpython-312/psycopg_c
+         copying psycopg_c/_uuid.py -> build/lib.linux-x86_64-cpython-312/psycopg_c
+         copying psycopg_c/__init__.py -> build/lib.linux-x86_64-cpython-312/psycopg_c
+         running egg_info
+         writing psycopg_c.egg-info/PKG-INFO
+         writing dependency_links to psycopg_c.egg-info/dependency_links.txt
+         writing top-level names to psycopg_c.egg-info/top_level.txt
+         reading manifest file 'psycopg_c.egg-info/SOURCES.txt'
+         reading manifest template 'MANIFEST.in'
+         adding license file 'LICENSE.txt'
+         writing manifest file 'psycopg_c.egg-info/SOURCES.txt'
+         copying psycopg_c/_psycopg.c -> build/lib.linux-x86_64-cpython-312/psycopg_c
+         copying psycopg_c/_psycopg.pyi -> build/lib.linux-x86_64-cpython-312/psycopg_c
+         copying psycopg_c/pq.c -> build/lib.linux-x86_64-cpython-312/psycopg_c
+         copying psycopg_c/pq.pxd -> build/lib.linux-x86_64-cpython-312/psycopg_c
+         copying psycopg_c/py.typed -> build/lib.linux-x86_64-cpython-312/psycopg_c
+         creating build/lib.linux-x86_64-cpython-312/psycopg_c/_psycopg
+         copying psycopg_c/_psycopg/oids.pxd -> build/lib.linux-x86_64-cpython-312/psycopg_c/_psycopg
+         copying psycopg_c/_psycopg/endian.pxd -> build/lib.linux-x86_64-cpython-312/psycopg_c/_psycopg
+         copying psycopg_c/_psycopg/__init__.pxd -> build/lib.linux-x86_64-cpython-312/psycopg_c/_psycopg
+         creating build/lib.linux-x86_64-cpython-312/psycopg_c/pq
+         copying psycopg_c/pq/libpq.pxd -> build/lib.linux-x86_64-cpython-312/psycopg_c/pq
+         copying psycopg_c/pq/__init__.pxd -> build/lib.linux-x86_64-cpython-312/psycopg_c/pq
+         copying psycopg_c/pq/__init__.pxd -> build/lib.linux-x86_64-cpython-312/psycopg_c/pq
+         copying psycopg_c/pq/libpq.pxd -> build/lib.linux-x86_64-cpython-312/psycopg_c/pq
+         copying psycopg_c/_psycopg/__init__.pxd -> build/lib.linux-x86_64-cpython-312/psycopg_c/_psycopg
+         copying psycopg_c/_psycopg/endian.pxd -> build/lib.linux-x86_64-cpython-312/psycopg_c/_psycopg
+         copying psycopg_c/_psycopg/oids.pxd -> build/lib.linux-x86_64-cpython-312/psycopg_c/_psycopg
+         creating build/lib.linux-x86_64-cpython-312/psycopg_c/types
+         copying psycopg_c/types/numutils.c -> build/lib.linux-x86_64-cpython-312/psycopg_c/types
+         running build_ext
+         building 'psycopg_c._psycopg' extension
+         creating build/temp.linux-x86_64-cpython-312/psycopg_c
+         creating build/temp.linux-x86_64-cpython-312/psycopg_c/types
+         gcc -I/workspace/scratch/b6461dd58e67/system-packages/root/usr/include -I/workspace/scratch/b6461dd58e67/system-packages/root/usr/include -fPIC -I/usr/include/postgresql -I/home/agent/.cache/uv/builds-v0/.tmpinR5pV/include -I/opt/codex/runtimes/codex-primary-runtime/dependencies/python/include/python3.12 -c psycopg_c/_psycopg.c -o build/temp.linux-x86_64-cpython-312/psycopg_c/_psycopg.o
+
+         [stderr]
+         /home/agent/.cache/uv/builds-v0/.tmpinR5pV/lib/python3.12/site-packages/setuptools/config/pyprojecttoml.py:72: _ExperimentalConfiguration: `[tool.setuptools.ext-modules]` in `pyproject.toml` is still *experimental* and likely to change in future releases.
+           config = read_configuration(filepath, True, ignore_option_errors, dist)
+         psycopg_c/_psycopg.c:1283:10: fatal error: pg_config.h: No such file or directory
+          1283 | #include "pg_config.h"
+               |          ^~~~~~~~~~~~~
+         compilation terminated.
+         error: command '/usr/bin/gcc' failed with exit code 1
+
+hint: This error likely indicates that you need to install a library that provides `pg_config.h` for `psycopg-c@3.3.6`
+
+Script done on 2026-12-02 13:33:48+08:00 [COMMAND_EXIT_CODE="1"]

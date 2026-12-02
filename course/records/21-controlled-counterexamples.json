@@ -1,0 +1,14 @@
+{
+  "label": "21-controlled-counterexamples",
+  "started_at": "2026-12-02T05:42:15.359828+00:00",
+  "finished_at": "2026-12-02T05:42:25.791296+00:00",
+  "argv": [
+    "python",
+    "tenzu-back/course/scripts/counterexamples.py"
+  ],
+  "cwd": "/workspace/scratch/b6461dd58e67",
+  "head": "c7d9e733ba7a35af03022a1abec785d254910650",
+  "git_status": "?? course/records/17-refactor-contracts.json\n?? course/records/18-response-equivalence.json\n?? course/records/19-scoped-lint.json\n?? course/records/20-project-lint.json\n?? course/records/after.jsonl\n?? course/records/refactor-coverage.json\n?? course/records/refactor-junit.xml\n?? course/scripts/counterexamples.py\n",
+  "exit_code": 0,
+  "log_sha256": "e1103afe7391b9dbcb2e901db072acff22cbc700a77c3263b9593d74bc4090d7"
+}

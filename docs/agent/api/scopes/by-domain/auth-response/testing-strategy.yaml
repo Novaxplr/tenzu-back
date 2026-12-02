@@ -8,7 +8,7 @@ scope:
   docs_path: docs/agent/api/scopes/by-domain/auth-response
 status: partial
 evidence_mode: mixed
-last_validated: '2026-12-02T05:37:51.423440+00:00'
+last_validated: '2026-12-02T05:43:50.895316+00:00'
 owners:
   primary: null
   source_of_truth: true
@@ -24,12 +24,21 @@ evidence:
   command: null
   observation: Source inspected
   confidence: high
+- id: ev:testing-strategy-results
+  kind: command_log
+  path: course/records/17-refactor-contracts.log
+  symbol: null
+  command: bash course/scripts/run_tests.sh tests/auth/test_response_contracts.py
+  observation: 41 passed; auth/serializers.py 100%, total auth package 31%
+  confidence: high
 unknowns:
 - Student review and teacher acceptance are pending.
 test_structure:
 - path: src/tests/auth/test_response_contracts.py
   layer: Real Django Ninja in-process HTTP + real Pydantic schemas; mocked external allauth session/signup
     response
+  observed_tests: 41
+  http_cases_captured: 22
 - path: src/tests/auth/test_api.py
   layer: Existing database-backed integration suite
 quality_attribute_coverage:

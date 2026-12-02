@@ -1,0 +1,45 @@
+<!doctype html><meta charset="utf-8"><title>原有数据库集成测试的实际障碍</title><style>body{margin:0;padding:30px;background:#f5f6f8;color:#132238;font:16px "Noto Sans CJK SC",sans-serif}h1{margin:0 0 10px;font-size:25px}p{margin:8px 0;font-size:13px}.notice{padding:10px 14px;background:#fff2cf;border-left:4px solid #bf8500}pre{background:white;border:1px solid #ccd4dc;padding:16px;font:12.5px/1.45 "Noto Sans Mono CJK SC",monospace;white-space:pre-wrap;overflow-wrap:anywhere}a{color:#145b92}.hash{font-size:11px;color:#526272}li{margin:12px}</style><h1>原有数据库集成测试的实际障碍</h1><p class="notice">真实保存日志的浏览器查看页。此截图不是终端实时会话；原始命令、时间、退出码与完整日志均保存在交付包。</p><p>源文件：tenzu-back/course/records/12-existing-auth-baseline.log</p><p class="hash">原始字节 SHA-256：c8394d2e8ca312c8b83986820f113c48332fbf4cd0af31166d037b05adaabbe1</p><pre>START 2026-12-02T05:38:50.214051+00:00
+HEAD 97e8d271e4787b156a30fd674a5b1052c57a1d7e
+CWD /workspace/scratch/b6461dd58e67
+ARGV [&quot;bash&quot;, &quot;tenzu-back/course/scripts/run_tests.sh&quot;, &quot;tests/auth/test_api.py::test_auth_config&quot;, &quot;--maxfail=1&quot;]
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.1.1, pluggy-1.6.0
+django: version: 6.1.2, settings: tests.settings_test (from option)
+rootdir: /workspace/scratch/b6461dd58e67/tenzu-back/src
+configfile: pytest.ini
+plugins: django-4.14.0, rerunfailures-16.7, cov-7.1.0, xdist-3.8.0, Faker-40.43.0, anyio-4.15.1, asyncio-1.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 1 item
+
+tests/auth/test_api.py E
+
+
+[日志查看页节选：中间 traceback 省略；完整文件包含于项目 ZIP]
+
+            lines = [str(last_ex)]
+            lines.append(&quot;Multiple connection attempts failed. All failures were:&quot;)
+            lines.extend((f&quot;- {descr}: {error}&quot; for error, descr in conn_errors))
+            new_ex = type(last_ex)(&quot;\n&quot;.join(lines), pgconn=last_ex.pgconn)
+&gt;           raise new_ex.with_traceback(None)
+E           django.db.utils.OperationalError: connection failed: connection to server at &quot;127.0.0.1&quot;, port 5432 failed: Connection refused
+E           	Is the server running on that host and accepting TCP/IP connections?
+E           Multiple connection attempts failed. All failures were:
+E           - host: &#x27;localhost&#x27;, port: 5432, hostaddr: &#x27;::1&#x27;: connection failed: connection to server at &quot;::1&quot;, port 5432 failed: Connection refused
+E           	Is the server running on that host and accepting TCP/IP connections?
+E           - host: &#x27;localhost&#x27;, port: 5432, hostaddr: &#x27;127.0.0.1&#x27;: connection failed: connection to server at &quot;127.0.0.1&quot;, port 5432 failed: Connection refused
+E           	Is the server running on that host and accepting TCP/IP connections?
+
+../../.venv314/lib/python3.14/site-packages/psycopg/connection.py:134: OperationalError
+=============================== warnings summary ===============================
+tests/auth/test_api.py::test_auth_config
+  /workspace/scratch/b6461dd58e67/.venv314/lib/python3.14/site-packages/django/db/backends/postgresql/base.py:525: RuntimeWarning: Normally Django will use a connection to the &#x27;postgres&#x27; database to avoid running initialization queries against the production database when it&#x27;s not needed (for example, when running tests). Django was unable to create a connection to the &#x27;postgres&#x27; database and will use the first PostgreSQL database instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/auth/test_api.py::test_auth_config - django.db.utils.OperationalE...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+========================= 1 warning, 1 error in 0.43s ==========================
+
+END 2026-12-02T05:38:53.261841+00:00
+EXIT_CODE 1</pre><p><a href="index.html">返回证据索引</a></p>

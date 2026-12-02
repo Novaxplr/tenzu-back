@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><title>结构化 YAML 审计</title><style>body{margin:0;padding:30px;background:#f5f6f8;color:#132238;font:16px "Noto Sans CJK SC",sans-serif}h1{margin:0 0 10px;font-size:25px}p{margin:8px 0;font-size:13px}.notice{padding:10px 14px;background:#fff2cf;border-left:4px solid #bf8500}pre{background:white;border:1px solid #ccd4dc;padding:16px;font:12.5px/1.45 "Noto Sans Mono CJK SC",monospace;white-space:pre-wrap;overflow-wrap:anywhere}a{color:#145b92}.hash{font-size:11px;color:#526272}li{margin:12px}</style><h1>结构化 YAML 审计</h1><p class="notice">真实保存日志的浏览器查看页。此截图不是终端实时会话；原始命令、时间、退出码与完整日志均保存在交付包。</p><p>源文件：tenzu-back/course/records/25-final-yaml-audit.log</p><p class="hash">原始字节 SHA-256：ed444db1a5440e0fbd6b51cf1b70d6ac0e124f520e228bb155efcf56fa3439c7</p><pre>START 2026-12-02T05:43:50.993930+00:00
+HEAD c7d9e733ba7a35af03022a1abec785d254910650
+CWD /workspace/scratch/b6461dd58e67
+ARGV [&quot;python&quot;, &quot;tenzu-back/course/scripts/validate_docs.py&quot;]
+{
+  &quot;verdict&quot;: &quot;pass_with_warnings&quot;,
+  &quot;artifact_count&quot;: 15,
+  &quot;ids&quot;: 76,
+  &quot;checked_refs&quot;: 84,
+  &quot;checked_evidence&quot;: 19,
+  &quot;errors&quot;: [],
+  &quot;warnings&quot;: [
+    &quot;Semantic evidence and whole-repository coverage require reviewer judgment.&quot;,
+    &quot;Live OAuth/database integration remains separate from in-process contracts.&quot;
+  ]
+}
+
+END 2026-12-02T05:43:51.185451+00:00
+EXIT_CODE 0
+</pre><p><a href="index.html">返回证据索引</a></p>

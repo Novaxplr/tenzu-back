@@ -1,0 +1,8 @@
+START 2026-12-02T05:42:16.712883+00:00
+HEAD c7d9e733ba7a35af03022a1abec785d254910650
+CWD /workspace/scratch/b6461dd58e67/tenzu-back
+ARGV ["ruff", "check", "--isolated", "--select", "E4,E7,E9,F", "src/auth/api/__init__.py", "src/auth/services/__init__.py", "src/tests/auth/test_response_contracts.py"]
+All checks passed!
+
+END 2026-12-02T05:42:16.740747+00:00
+EXIT_CODE 0

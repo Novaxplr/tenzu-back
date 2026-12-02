@@ -1,0 +1,8 @@
+Script started on 2026-12-02 13:33:01+08:00 [COMMAND="pi --offline --no-session --tools read,grep,find,ls -p /recon-02-architecture" <not executed on terminal>]
+No API key found for the selected model.
+
+Use /login to log into a provider via OAuth or API key. See:
+  /home/agent/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/providers.md
+  /home/agent/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/models.md
+
+Script done on 2026-12-02 13:33:02+08:00 [COMMAND_EXIT_CODE="1"]

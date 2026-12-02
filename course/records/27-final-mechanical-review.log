@@ -1,0 +1,19 @@
+START 2026-12-02T05:51:16.011833+00:00
+HEAD 809b6780a108ff801d1ddb26702c2369c09637aa
+CWD /workspace/scratch/b6461dd58e67
+ARGV ["python", "tenzu-back/course/scripts/review_equivalence.py"]
+{
+  "verdict": "pass",
+  "baseline_commit": "7b64738e95ee4142b884acc1396a5a87bd381d6b",
+  "checks": [
+    "API side-effect prefix AST unchanged",
+    "Moved translation AST identical except response.url -> redirect_url",
+    "Baseline tests byte-for-byte unchanged",
+    "Protected invariant YAML byte-for-byte unchanged",
+    "Exactly two production files differ"
+  ],
+  "reviewer": "Automated AST and hash checks executed by same Codex agent; no independent human approval claimed"
+}
+
+END 2026-12-02T05:51:16.077620+00:00
+EXIT_CODE 0

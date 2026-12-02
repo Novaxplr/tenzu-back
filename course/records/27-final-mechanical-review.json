@@ -1,0 +1,14 @@
+{
+  "label": "27-final-mechanical-review",
+  "started_at": "2026-12-02T05:51:16.011833+00:00",
+  "finished_at": "2026-12-02T05:51:16.077620+00:00",
+  "argv": [
+    "python",
+    "tenzu-back/course/scripts/review_equivalence.py"
+  ],
+  "cwd": "/workspace/scratch/b6461dd58e67",
+  "head": "809b6780a108ff801d1ddb26702c2369c09637aa",
+  "git_status": "",
+  "exit_code": 0,
+  "log_sha256": "8089760ac5c69d2b42a87ee3b761d785c2ff04d2b2455df99878bcd685ae5465"
+}
