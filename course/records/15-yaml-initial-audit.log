@@ -1,0 +1,21 @@
+START 2026-12-02T05:39:55.368443+00:00
+HEAD 97e8d271e4787b156a30fd674a5b1052c57a1d7e
+CWD /workspace/scratch/b6461dd58e67
+ARGV ["python", "tenzu-back/course/scripts/validate_docs.py"]
+{
+  "verdict": "fail",
+  "artifact_count": 14,
+  "ids": 67,
+  "checked_refs": 76,
+  "checked_evidence": 14,
+  "errors": [
+    "docs/agent/api/scopes/by-domain/auth-response/architecture.yaml: dangling flow_ref: flow:social-signup"
+  ],
+  "warnings": [
+    "Semantic evidence and whole-repository coverage require reviewer judgment.",
+    "Live OAuth/database integration remains separate from in-process contracts."
+  ]
+}
+
+END 2026-12-02T05:39:55.570782+00:00
+EXIT_CODE 1

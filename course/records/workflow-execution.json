@@ -1,0 +1,60 @@
+[
+  {
+    "template": "recon-02-architecture",
+    "executor": "Codex in current ChatGPT Work session",
+    "pi_cli_success": false,
+    "outputs": [
+      "architecture"
+    ],
+    "source_package": "pi-agent-codebase-workflows@0.6.1",
+    "evidence": "Canonical YAML and 15/16 audit logs",
+    "limitations": [
+      "Not a Pi-hosted LLM run",
+      "Student review pending"
+    ]
+  },
+  {
+    "template": "recon-03-data-invariants",
+    "executor": "Codex in current ChatGPT Work session",
+    "pi_cli_success": false,
+    "outputs": [
+      "data-model",
+      "invariants"
+    ],
+    "source_package": "pi-agent-codebase-workflows@0.6.1",
+    "evidence": "Canonical YAML and 15/16 audit logs",
+    "limitations": [
+      "Not a Pi-hosted LLM run",
+      "Student review pending"
+    ]
+  },
+  {
+    "template": "recon-04-dependency-rules",
+    "executor": "Codex in current ChatGPT Work session",
+    "pi_cli_success": false,
+    "outputs": [
+      "dependency-rules",
+      "design-issues"
+    ],
+    "source_package": "pi-agent-codebase-workflows@0.6.1",
+    "evidence": "Canonical YAML and 15/16 audit logs",
+    "limitations": [
+      "Not a Pi-hosted LLM run",
+      "Student review pending"
+    ]
+  },
+  {
+    "template": "recon-10-risk-tests",
+    "executor": "Codex in current ChatGPT Work session",
+    "pi_cli_success": false,
+    "outputs": [
+      "testing-strategy"
+    ],
+    "source_package": "pi-agent-codebase-workflows@0.6.1",
+    "evidence": "Canonical YAML and 15/16 audit logs",
+    "limitations": [
+      "Not a Pi-hosted LLM run",
+      "Student review pending"
+    ]
+  }
+]

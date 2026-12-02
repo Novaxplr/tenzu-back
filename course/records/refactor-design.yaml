@@ -1,0 +1,32 @@
+workflow: refactor-design
+executor: Codex current Work session
+source_template: pi-agent-codebase-workflows@0.6.1/prompts/refactor-design.md
+classification: behavior-preserving refactor
+scope_ref: scope:auth-response
+issue_ref: issue:api-response-translation
+contract_ref: contract:social-signup-response
+dependency_rule_ref: repo:rule-auth-dependency
+quality_attributes:
+  - exact response compatibility
+  - no field exposure
+  - no new side effects
+baseline:
+  result: 41 passed
+  http_corpus_cases: 22
+  log: course/records/14-baseline-final.log
+  unchanged_production_code: true
+plan:
+  - commit baseline tests and YAML before production changes
+  - move URL query parsing and result selection into auth.services.serialize_social_signup_response
+  - retain API allauth/session/error handling verbatim
+  - run identical tests and compare exact response corpus
+  - run scoped code review and structured artifact validation
+rejected_alternatives:
+  - move JWT schema dependency into auth.serializers (expands ORM coupling)
+  - dict(parse_qsl(...)) (changes duplicate-key precedence)
+  - exclude_none output (changes public JSON)
+rollback: revert only production refactor commit; retain characterization tests
+approval_basis: user explicitly authorized bounded module selection and refactoring
+teacher_review_required: only if protected invariant relaxation becomes necessary
+protected_invariant_relaxation: none
+student_manual_review: pending

@@ -1,0 +1,44 @@
+schema_version: '1.0'
+artifact: validation_baseline
+artifact_id: repo:validation-baseline
+scope:
+  id: scope:tenzu
+  kind: repo
+  source: .
+  docs_path: docs/agent/api/repo
+status: partial
+evidence_mode: mixed
+last_validated: '2026-12-02T05:37:51.423440+00:00'
+owners:
+  primary: null
+  source_of_truth: true
+depends_on:
+  artifacts: []
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:validation-baseline-source
+  kind: source
+  path: src/auth/api/__init__.py
+  symbol: null
+  command: null
+  observation: Source inspected
+  confidence: high
+unknowns:
+- Student review and teacher acceptance are pending.
+commands:
+- id: command:contracts-observation
+  command_ref: command:contracts
+  status: pending
+- id: command:integration-observation
+  command_ref: command:existing-auth
+  status: pending
+blockers:
+- Official Docker unavailable
+- Pi model provider not configured
+recommended_order:
+- command:contracts
+- command:equivalence
+- command:docs
+- command:lint
+- command:existing-auth

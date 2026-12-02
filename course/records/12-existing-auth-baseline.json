@@ -1,0 +1,16 @@
+{
+  "label": "12-existing-auth-baseline",
+  "started_at": "2026-12-02T05:38:50.214051+00:00",
+  "finished_at": "2026-12-02T05:38:53.261841+00:00",
+  "argv": [
+    "bash",
+    "tenzu-back/course/scripts/run_tests.sh",
+    "tests/auth/test_api.py::test_auth_config",
+    "--maxfail=1"
+  ],
+  "cwd": "/workspace/scratch/b6461dd58e67",
+  "head": "97e8d271e4787b156a30fd674a5b1052c57a1d7e",
+  "git_status": "?? REFACTOR-SCOPE.md\n?? course/\n?? docs/\n?? src/tests/auth/test_response_contracts.py\n",
+  "exit_code": 1,
+  "log_sha256": "c8394d2e8ca312c8b83986820f113c48332fbf4cd0af31166d037b05adaabbe1"
+}

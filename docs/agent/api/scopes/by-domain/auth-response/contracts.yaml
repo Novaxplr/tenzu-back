@@ -1,0 +1,85 @@
+schema_version: '1.0'
+artifact: contracts
+artifact_id: scope:auth-response/contracts
+scope:
+  id: scope:auth-response
+  kind: domain
+  source: auth-response
+  docs_path: docs/agent/api/scopes/by-domain/auth-response
+status: partial
+evidence_mode: mixed
+last_validated: '2026-12-02T05:37:51.423440+00:00'
+owners:
+  primary: null
+  source_of_truth: true
+depends_on:
+  artifacts: []
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:contracts-source
+  kind: source
+  path: src/auth/api/__init__.py
+  symbol: null
+  command: null
+  observation: Source inspected
+  confidence: high
+unknowns:
+- Student review and teacher acceptance are pending.
+contracts:
+- id: contract:auth-config
+  kind: http_response
+  summary: GET /auth/config returns 200 with exact data.socialaccount.providers sequence
+  owner: component:auth-schema
+  consumers:
+  - component:auth-api
+  compatibility: No new fields; preserve ordering, aliases and optional nulls
+  failure_semantics: Invalid upstream payload raises Pydantic ValidationError
+  security_notes: Public id/name/clientId only
+  observability_notes: No new logging
+  path: /auth/config
+  http_method: GET
+  fields:
+    data.socialaccount.providers[]:
+      id: str required
+      name: str required
+      clientId: str|null default null
+  invariant_refs:
+  - invariant:field-whitelist
+  - invariant:alias-null
+  evidence_refs:
+  - ev:contracts-source
+- id: contract:social-signup-response
+  kind: translation_and_http_response
+  summary: Continue signup translates allauth redirect query to unchanged token/error schema
+  owner: component:auth-service
+  consumers:
+  - component:auth-api
+  compatibility: First duplicate value, drop blanks, access precedence, aliases and explicit null unchanged
+  failure_semantics: ValidationError for invalid upstream response; HTTP 404/424 mapping stays in API
+  security_notes: Error output excludes unknown token/password/secret keys; valid token output keeps username/access/refresh
+    only
+  observability_notes: No helper logging of URL or tokens
+  path: /auth/provider/continue_signup
+  http_method: POST
+  request_fields:
+    socialSessionKey: str required
+    acceptTermsOfService: bool default false
+    acceptPrivacyPolicy: bool default false
+  output_variants:
+    token:
+    - username
+    - refresh
+    - access
+    error:
+    - error
+    - errorProcess
+    - socialSessionKey
+    - email
+  invariant_refs:
+  - invariant:query-semantics
+  - invariant:response-selection
+  - invariant:side-effects
+  - invariant:error-mapping
+  evidence_refs:
+  - ev:contracts-source

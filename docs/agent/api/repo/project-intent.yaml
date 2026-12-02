@@ -1,0 +1,64 @@
+schema_version: '1.0'
+artifact: project_intent
+artifact_id: repo:project-intent
+scope:
+  id: scope:tenzu
+  kind: repo
+  source: .
+  docs_path: docs/agent/api/repo
+status: partial
+evidence_mode: mixed
+last_validated: '2026-12-02T05:37:51.423440+00:00'
+owners:
+  primary: null
+  source_of_truth: true
+depends_on:
+  artifacts: []
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:project-intent-source
+  kind: source
+  path: README.md
+  symbol: null
+  command: null
+  observation: Source inspected
+  confidence: high
+unknowns:
+- Student review and teacher acceptance are pending.
+intent:
+  product_goal: Team project and Kanban management
+  target_users:
+  - Project teams
+  primary_journeys:
+  - Read authentication provider configuration
+  - Continue social signup
+  must_have_features:
+  - Stable authentication response shapes
+  non_goals:
+  - Change authentication policy
+  - Migrate frameworks
+  - Change database or token issuance
+  constraints:
+  - Python 3.14 per Dockerfile
+  - Keep existing public schemas and endpoints
+  assumptions:
+  - Third-party integrations may be isolated in contract tests
+  open_questions:
+  - Teacher acceptance of Codex-hosted execution of Pi templates
+  quality_attributes:
+  - name: compatibility
+    priority: high
+    scenario: Same input and settings produce same status and exact JSON
+  - name: confidentiality
+    priority: high
+    scenario: Unknown password/secret fields never enter auth responses
+  operating_constraints:
+  - Official Docker setup has internal-domain configuration
+  - Cloud execution cannot create local sockets
+  success_metrics:
+  - Exact response equality for captured corpus
+  - Unchanged tests pass before and after refactor
+  risk_areas:
+  - Implicit query parsing semantics
+  - Serialization field expansion

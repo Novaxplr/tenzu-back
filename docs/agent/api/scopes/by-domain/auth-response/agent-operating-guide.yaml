@@ -1,0 +1,60 @@
+schema_version: '1.0'
+artifact: agent_operating_guide
+artifact_id: scope:auth-response/agent-operating-guide
+scope:
+  id: scope:auth-response
+  kind: domain
+  source: auth-response
+  docs_path: docs/agent/api/scopes/by-domain/auth-response
+status: partial
+evidence_mode: mixed
+last_validated: '2026-12-02T05:37:51.423440+00:00'
+owners:
+  primary: null
+  source_of_truth: true
+depends_on:
+  artifacts: []
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:agent-operating-guide-source
+  kind: source
+  path: src/auth/api/__init__.py
+  symbol: null
+  command: null
+  observation: Source inspected
+  confidence: high
+unknowns:
+- Student review and teacher acceptance are pending.
+rules:
+- id: repo:rule-protected-invariants
+  invariant_refs:
+  - invariant:field-whitelist
+  - invariant:alias-null
+  - invariant:query-semantics
+  - invariant:response-selection
+  - invariant:side-effects
+  - invariant:error-mapping
+  summary: Do not relax protected invariants; request teacher decision if unavoidable
+- id: repo:rule-test-before-code
+  summary: Baseline test commit must precede production refactor; never weaken assertions
+required_workflows:
+- recon-02-architecture
+- recon-03-data-invariants
+- recon-04-dependency-rules
+- recon-10-risk-tests
+- refactor-design
+- risk-fix
+- validate-structured-docs
+validation_expectations:
+  order:
+  - command:contracts
+  - command:equivalence
+  - command:docs
+  - command:lint
+  - command:existing-auth
+forbidden_shortcuts:
+- Passing mocks off as live integration tests
+- Inventing screenshots or human review
+- Weakening tests or invariants
+- Unrelated code changes

@@ -1,0 +1,15 @@
+{
+  "label": "11-baseline-python314",
+  "started_at": "2026-12-02T05:37:57.026185+00:00",
+  "finished_at": "2026-12-02T05:38:04.213288+00:00",
+  "argv": [
+    "bash",
+    "tenzu-back/course/scripts/run_tests.sh",
+    "tests/auth/test_response_contracts.py"
+  ],
+  "cwd": "/workspace/scratch/b6461dd58e67",
+  "head": "97e8d271e4787b156a30fd674a5b1052c57a1d7e",
+  "git_status": "?? REFACTOR-SCOPE.md\n?? course/\n?? docs/\n?? src/tests/auth/test_response_contracts.py\n",
+  "exit_code": 1,
+  "log_sha256": "2530cb94a0b34de756858091b41308449a3a76ed571935ee67c43c4f3f07ed22"
+}

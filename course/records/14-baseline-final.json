@@ -1,0 +1,20 @@
+{
+  "label": "14-baseline-final",
+  "started_at": "2026-12-02T05:39:31.546895+00:00",
+  "finished_at": "2026-12-02T05:39:34.900571+00:00",
+  "argv": [
+    "bash",
+    "tenzu-back/course/scripts/run_tests.sh",
+    "tests/auth/test_response_contracts.py",
+    "--cov=auth",
+    "--cov-branch",
+    "--cov-report=term-missing",
+    "--cov-report=json:../course/records/baseline-coverage.json",
+    "--junitxml=../course/records/baseline-final-junit.xml"
+  ],
+  "cwd": "/workspace/scratch/b6461dd58e67",
+  "head": "97e8d271e4787b156a30fd674a5b1052c57a1d7e",
+  "git_status": "?? REFACTOR-SCOPE.md\n?? course/\n?? docs/\n?? src/tests/auth/test_response_contracts.py\n",
+  "exit_code": 0,
+  "log_sha256": "8024e0583a5ed5ba33a69f6828aa4b7dc588b5b2bbe940cd9c62cea3fb2e5b71"
+}
