@@ -51,6 +51,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: src/scripts/package-lock.json
+
+      - name: Install Node dependencies (BlockNote converter)
+        run: cd src/scripts && npm ci
+
       - name: Install system dependencies
         run: |
           apt-get update
