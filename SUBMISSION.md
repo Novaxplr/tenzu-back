@@ -18,9 +18,9 @@ Tenzu 后端（`BIRU-Scop/tenzu-back`，基线 `97e8d27`）的 Story 状态/工�
 | 作业要求 | 本仓库位置 | 状态 |
 | --- | --- | --- |
 | 交付物 1：REFACTOR-SCOPE.md（≤2 页） | `REFACTOR-SCOPE.md` | 完成 |
-| 交付物 2：验证基线日志 + YAML 制品 diff | `validation/artifacts/`、`docs/agent/api/REVISION-NOTES.md` | 完成（DB 测试待 CI） |
-| 交付物 3：MR（代码 + YAML + 测试 + 说明） | 本分支 + `reports/MR-DESCRIPTION.md` | 代码/文档完成，待推送 |
-| 反思报告（个人，1500–2000 字） | `reports/reflections/徐茄伟-302024514086.md` | 完成（1784 字） |
+| 交付物 2：验证基线日志 + YAML 制品 diff | `validation/artifacts/`、`docs/agent/api/REVISION-NOTES.md` | 完成（DB 测试 CI 已跑绿） |
+| 交付物 3：MR（代码 + YAML + 测试 + 说明） | 本分支 + `reports/MR-DESCRIPTION.md` | 已推送，PR #2，CI 243 passed |
+| 反思报告（个人，1500–2000 字） | `reports/reflections/徐茄伟-302024514086.md` | 完成（约 2700 字，为保留证据略超） |
 | 结构化制品（16 份 YAML） | `docs/agent/api/repo/` | 完成，16/16 schema valid |
 | 先验证后重构 | `validation/` + 未修改的既有测试 | 完成 |
 
@@ -43,7 +43,10 @@ Tenzu 后端（`BIRU-Scop/tenzu-back`，基线 `97e8d27`）的 Story 状态/工�
 pure pytest ......... 21 passed in 0.13s
 differential ........ 21/21 cases match; 6/6 mutants killed
 schema validation ... 16/16 artifacts valid
+CI (GitHub Actions) . 243 passed (7 API + 5 service + 21 pure + legacy stories)
 ```
+
+CI 结论（fork `Novaxplr/tenzu-back` PR #2，run `50641887072`，job `156263701996`）：`243 passed, 248 warnings in 10.74s`，在真实 PostgreSQL（postgres:17 服务）+ Node 22 上运行，覆盖 `pytest tests/stories`。
 
 原始日志与 JSON 报告在 `validation/artifacts/`：
 
@@ -86,14 +89,19 @@ reports/
 - 没有 PostgreSQL 服务；`settings_test.py` 只配置 PostgreSQL，且代码使用 `ArrayField`、`DateTimeRangeField`、`SearchVector`，不能改用 SQLite。
 - 没有 Docker，`INSTALL.md`/`task test` 的容器化路径不可用。
 - 没有 `pi` CLI；npm 全局安装被沙箱拒绝。因此本仓库的 YAML 制品是**按 `pi-agent-codebase-workflows@0.6.1` 的 schema、目录布局与输出契约人工生成**，并用包内 JSON Schema 做了机器校验（16/16）。我们**没有**伪造 `/recon-*` 对话转录。
-- 纯 Python 的 policy 测试与差分矩阵可以本地运行；7 个 `django_db` API 测试与 5 个 service 契约测试已写好，**只在 CI 有结论**，报告中不写成“已通过”。
+- 纯 Python 的 policy 测试与差分矩阵本地可跑；`django_db` 的 API/service 契约测试依赖 PostgreSQL，本地无法执行——因此给 fork 加了 `.github/workflows/tests.yml`，在 CI 里跑 `pytest tests/stories`，**结论已取得**：`243 passed`（见上）。
 
-CI 中执行：
+CI 工作流（`.github/workflows/tests.yml`）：
 
-```bash
-task test
-# 或聚焦 story：
-pytest src/tests/stories -q
+```yaml
+on: [push, pull_request]        # 聚焦 refactor/story-status-policy
+container: python:3.14-slim-trixie
+services: postgres:17
+steps:
+  - setup-node@v4 (node 22)     # BlockNote 转换器需要 node
+  - cd src/scripts && npm ci
+  - pip install uv && uv pip sync --system devel.txt
+  - pytest tests/stories -n 0
 ```
 
 ## 6. 关键设计决策
@@ -108,4 +116,4 @@ pytest src/tests/stories -q
 - 数据库层没有 `status/workflow` 一致性约束（`risk:status-coherence-db`），需要单独迁移与脏数据清理。
 - `reorder_stories` 仍保留独立的状态归属检查（`risk:duplicate-status-rule`）。
 - 并发更新下的 FK 一致性、通知载荷没有自动化断言（`testing-strategy.yaml#coverage_gaps`）。
-- 本机未执行 DB 测试；合并前必须在 CI 跑绿。
+- DB 测试已在 CI 跑绿（243 passed），但 CI 结论依赖 fork 的 GitHub Actions；本地仍无法复跑，复现需走 CI 或自备 PostgreSQL。

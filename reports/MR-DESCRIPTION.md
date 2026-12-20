@@ -54,13 +54,13 @@ py_compile .......... ok
 
 日志：`validation/artifacts/pure-pytest.log`、`matrix.log`、`structured-doc-validation.log`、`status-policy-baseline.json`。
 
-CI（`task test`）：
+CI（GitHub Actions，`pytest tests/stories`，postgres:17 + Node 22）：
 
 ```
-pytest src/tests/stories -q
+243 passed, 248 warnings in 10.74s
 ```
 
-待执行：`test_status_transition_contract.py`（5）、`test_status_api_contract.py`（7）、既有 `test_services.py` / `test_api.py` 的零修改回归。**本 MR 不在本地声称这些 DB 测试已通过。**
+CI run `50641887072`（job `156263701996`）已跑绿，覆盖：`test_status_transition_contract.py`（5）、`test_status_api_contract.py`（7）、`test_status_policy.py`（21）与既有 `test_services.py` / `test_api.py` 的零修改回归。`django_db` 结论由此 CI 给出，而非本地声称。
 
 ## 5. 审查者重点看什么
 

@@ -45,9 +45,9 @@
 | --- | --- | --- | --- |
 | 差分矩阵 | 新旧决策在 21 个边界案例上完全一致 | `python validation/status_policy_matrix.py` | 21/21 一致；6/6 变异体被杀死 |
 | 纯单测 | policy 自身的分类、拒绝原因、落地状态 | `python -m pytest -c validation/pytest-pure.ini --noconftest src/tests/stories/stories/test_status_policy.py` | 21 passed |
-| service 契约 | 写回字段、查询过滤、异常类型与 `__cause__` | CI：`pytest src/tests/stories/stories/test_status_transition_contract.py` | 本地无 Django，待 CI |
-| HTTP 契约 | 400/422 错误体、跨 workflow/project 拒绝、落地首状态、FK 一致性 | CI：`pytest src/tests/stories/stories/test_status_api_contract.py` | 本地无 PostgreSQL，待 CI |
-| 回归 | 既有 story 测试零修改通过 | CI：`task test` | 待 CI |
+| service 契约 | 写回字段、查询过滤、异常类型与 `__cause__` | CI：`pytest src/tests/stories/stories/test_status_transition_contract.py` | 5 passed（CI run 50641887072） |
+| HTTP 契约 | 400/422 错误体、跨 workflow/project 拒绝、落地首状态、FK 一致性 | CI：`pytest src/tests/stories/stories/test_status_api_contract.py` | 7 passed（CI run 50641887072） |
+| 回归 | 既有 story 测试零修改通过 | CI：`pytest tests/stories` | 243 passed（CI run 50641887072） |
 
 差分矩阵的 oracle 是从 `97e8d27` 逐行转写的 `validation/reference_status_rules.py`，不是对新实现的复述；矩阵覆盖空字符串历史哨兵、同状态 no-op、跨 workflow 状态、空 workflow、同时传两个 id 等案例。6 个变异体分别破坏哨兵语义、双 id 拒绝、落地首状态、空 workflow 拒绝、同 workflow no-op、同状态 no-op，任何一个存活都说明矩阵无效。
 

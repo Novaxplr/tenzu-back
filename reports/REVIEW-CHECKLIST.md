@@ -8,7 +8,7 @@
 - [x] 新增测试包含真实行为断言：差分矩阵断言 `accepted/rejection/status_written/order_target`，不是“不报错”。
 - [x] 变异测试有效：6 个变异体全部被特定案例杀死（`matrix.log`），证明断言能区分对错实现。
 - [x] 没有 `pytest.skip` / `xfail` 掩盖失败。
-- [ ] CI 中 `django_db` 测试尚未执行——这是环境限制，已在 MR 中标注“待 CI”，不写成“已通过”。
+- [x] CI 中 `django_db` 测试已执行并跑绿：`pytest tests/stories` → `243 passed`（run 50641887072），结论来自 CI 日志而非本地声称。
 
 ## B. 是否“看似正确但违反不变量”
 
@@ -65,4 +65,4 @@
 1. 是否允许在数据库层增加 `status/workflow` 一致性约束——涉及迁移与脏数据，必须人类决策。
 2. 是否把 `reorder_stories` 纳入同一次重构——会扩大 API 错误消息的影响面，需教师/团队确认。
 3. 是否接受“repository 过滤即信任边界”这一不变量执行点——这是架构判断，不是机械变换。
-4. 是否声称 DB 测试通过——本机无 PostgreSQL，只能由 CI 给出结论。
+4. 是否声称 DB 测试通过——本机无 PostgreSQL，结论由 CI 给出（run 50641887072，243 passed），本 MR 不把本地未跑过的测试写成绿色。
