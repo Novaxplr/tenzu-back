@@ -194,11 +194,19 @@ async def test_every_accepted_move_preserves_the_workflow_status_invariant(
         status2 = await f.create_workflow_status(workflow=workflow1)
     workflow2 = await f.create_workflow(project=project, statuses=2)
     status3 = await workflow2.statuses.afirst()
+    status4 = await workflow2.statuses.alast()
+    if status4.id == status3.id:
+        status4 = await f.create_workflow_status(workflow=workflow2)
 
+    # Every move must be a real transition. A workflow change lands on that
+    # workflow's *first* status, so the next status move has to target a
+    # *different* status (the last one) — a no-op PATCH ("set status to the one
+    # the story already has") produces an empty update, which the repository
+    # surfaces as the (misleadingly named) wrong-version 400.
     moves = [
         {"statusId": status2.b64id},
         {"workflowId": workflow2.b64id},
-        {"statusId": status3.b64id},
+        {"statusId": status4.b64id},
         {"workflowId": workflow1.b64id},
     ]
 
