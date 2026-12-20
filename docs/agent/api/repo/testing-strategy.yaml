@@ -1,0 +1,111 @@
+schema_version: '1.0'
+artifact: testing_strategy
+artifact_id: repo:tenzu-back.testing
+scope:
+  id: scope:repo/tenzu-back
+  kind: repo
+  source: tenzu-back
+  docs_path: docs/agent/api/repo
+status: current
+evidence_mode: observed
+last_validated: '2026-12-02'
+owners:
+  primary: student refactor team (refactor/story-status-policy)
+  source_of_truth: true
+depends_on:
+  artifacts:
+  - repo:tenzu-back.risks
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:test.layout
+  kind: test
+  path: src/tests/stories/stories/test_services.py
+  symbol: null
+  command: null
+  observation: Story tests are split into test_api, test_services, test_repositories, test_validators and blocknote
+    tests; factories build DTOS without a DB where possible.
+  confidence: high
+- id: ev:test.pure
+  kind: test
+  path: src/tests/stories/stories/test_status_policy.py
+  symbol: null
+  command: null
+  observation: Pure policy tests run with --noconftest because the shared conftest imports Django.
+  confidence: high
+- id: ev:test.matrix
+  kind: test
+  path: validation/status_policy_matrix.py
+  symbol: compare
+  command: null
+  observation: The differential harness compares policy outcomes with a frozen oracle over 18 update and 3 create
+    cases.
+  confidence: high
+- id: ev:test.api
+  kind: test
+  path: src/tests/stories/stories/test_status_api_contract.py
+  symbol: null
+  command: null
+  observation: New API contract tests require pytest.mark.django_db and assert error detail plus post-refresh FK
+    coherence.
+  confidence: high
+unknowns: []
+test_structure:
+- level: unit
+  files:
+  - src/tests/stories/stories/test_status_policy.py
+  notes: no Django
+- level: service
+  files:
+  - src/tests/stories/stories/test_services.py
+  - src/tests/stories/stories/test_status_transition_contract.py
+  notes: mocked repositories, no DB
+- level: api
+  files:
+  - src/tests/stories/stories/test_api.py
+  - src/tests/stories/stories/test_status_api_contract.py
+  notes: pytest.mark.django_db, PostgreSQL required
+- level: differential
+  files:
+  - validation/status_policy_matrix.py
+  notes: 21 cases, 6 mutants
+- level: migration
+  files: []
+  notes: none in this refactor
+quality_attribute_coverage:
+- attribute: behavioural compatibility
+  coverage: strong
+  how: differential matrix + unmodified legacy tests
+- attribute: error contract
+  coverage: medium
+  how: service tests assert exception types; new API tests assert detail/msg
+- attribute: data coherence
+  coverage: medium
+  how: API invariant sweep; no DB constraint test
+- attribute: performance
+  coverage: none
+  how: no query-count assertions
+coverage_gaps:
+- No test asserts that a workflow change preserves the status-workflow FK coherence under concurrent updates.
+- reorder_stories has no contract test for the status-membership error message.
+- Notification payloads for workflow changes are not asserted (only emitted).
+- No property-based test over random workflow/status graphs.
+risk_to_test_priorities:
+- risk: risk:workflow-landing-test-gap
+  priority: high
+  tests:
+  - test_patch_workflow_lands_on_first_status
+- risk: risk:status-coherence-db
+  priority: high
+  tests:
+  - test_every_accepted_move_preserves_the_workflow_status_invariant
+- risk: risk:duplicate-status-rule
+  priority: medium
+  tests: []
+- risk: risk:fixture-realism
+  priority: medium
+  tests:
+  - test_status_transition_contract.py
+known_blockers:
+- Local environment has no Docker/PostgreSQL, so django_db tests cannot run here.
+- The full suite is slow; use -n logical and target src/tests/stories.

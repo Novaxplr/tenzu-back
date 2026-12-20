@@ -17,7 +17,7 @@
 #
 # You can contact BIRU at ask@biru.sh
 
-from typing import Any
+from typing import Any, NoReturn
 from uuid import UUID
 
 from django.db.models import QuerySet
@@ -30,6 +30,7 @@ from projects.projects.models import Project
 from stories.stories import events as stories_events
 from stories.stories import notifications as stories_notifications
 from stories.stories import repositories as stories_repositories
+from stories.stories import status_policy
 from stories.stories.models import Story
 from stories.stories.repositories import ASSIGNEE_IDS_ANNOTATION, TAG_IDS_ANNOTATION
 from stories.stories.serializers import (
@@ -56,13 +57,32 @@ async def create_story(
     description: str | None,
 ) -> StoryDetailSerializer:
     # Validate data
+    workflow_status = None
+    lookup_error: Exception | None = None
     try:
         workflow_status = await workflows_repositories.get_workflow_status(
             status_id=status_id, filters={"workflow_id": workflow.id}
         )
     except WorkflowStatus.DoesNotExist as e:
-        raise ex.InvalidStatusError("The provided status is not valid.") from e
+        lookup_error = e
 
+    plan = status_policy.plan_creation(
+        workflow_id=workflow.id,
+        resolved_status=(
+            status_policy.StatusRef(
+                id=workflow_status.id, workflow_id=workflow_status.workflow_id
+            )
+            if workflow_status is not None
+            else None
+        ),
+    )
+    if not plan.accepted:
+        error = ex.InvalidStatusError("The provided status is not valid.")
+        if lookup_error is not None:
+            raise error from lookup_error
+        raise error
+
+    assert workflow_status is not None  # plan_creation accepts only a resolved status
     latest_story_order = await get_latest_story_order(workflow_status.id)
     order = DEFAULT_ORDER_OFFSET + (latest_story_order if latest_story_order else 0)
 
@@ -262,6 +282,36 @@ async def update_story(
     return detailed_story
 
 
+def _raise_transition_rejection(
+    reason: status_policy.RejectionReason | None, cause: Exception | None = None
+) -> NoReturn:
+    """Translate a transport-agnostic rejection into the historical exception.
+
+    Types and messages are part of the public API contract (see
+    ``docs/agent/api/repo/contracts.yaml`` CTR-STATUS-002): clients key off the
+    ``detail`` slug and the message, and existing tests assert them literally.
+    """
+
+    if reason is status_policy.RejectionReason.BOTH_STATUS_AND_WORKFLOW:
+        error: ex.TenzuServiceException = ex.InvalidStatusError(
+            "Can't set workflow_id and status_id at the same time."
+        )
+    elif reason is status_policy.RejectionReason.STATUS_NOT_FOUND:
+        error = ex.InvalidStatusError("The provided status is not valid.")
+    elif reason is status_policy.RejectionReason.WORKFLOW_NOT_FOUND:
+        error = ex.InvalidWorkflowError("The provided workflow is not valid.")
+    elif reason is status_policy.RejectionReason.WORKFLOW_HAS_NO_STATUSES:
+        error = ex.WorkflowHasNotStatusesError(
+            "The provided workflow hasn't any statuses."
+        )
+    else:  # pragma: no cover - defensive: a new reason must be mapped explicitly
+        raise ValueError(f"Unmapped transition rejection: {reason!r}")
+
+    if cause is not None:
+        raise error from cause
+    raise error
+
+
 async def _validate_and_process_values_to_update(
     story: Story, updated_by: User, values: dict[str, Any]
 ) -> dict[str, Any]:
@@ -279,46 +329,76 @@ async def _validate_and_process_values_to_update(
         )
 
     workflow_id = output.pop("workflow_id", None)
-    if status_id := output.pop("status_id", None):
-        if workflow_id:
-            raise ex.InvalidStatusError(
-                "Can't set workflow_id and status_id at the same time."
-            )
+    status_id = output.pop("status_id", None)
+
+    shape = status_policy.classify_request(status_id, workflow_id)
+    if shape is status_policy.RequestShape.BOTH:
+        _raise_transition_rejection(
+            status_policy.RejectionReason.BOTH_STATUS_AND_WORKFLOW
+        )
+
+    status: WorkflowStatus | None = None
+    workflow: Workflow | None = None
+    statuses: list[WorkflowStatus] = []
+    lookup_error: Exception | None = None
+
+    if shape is status_policy.RequestShape.EXPLICIT_STATUS:
         try:
             status = await workflows_repositories.get_workflow_status(
                 status_id=status_id, filters={"workflow_id": story.workflow_id}
             )
         except WorkflowStatus.DoesNotExist as e:
-            raise ex.InvalidStatusError("The provided status is not valid.") from e
-
-        if status.id != story.status_id:
-            output.update(
-                status=status, order=await _calculate_next_order(status_id=status.id)
-            )
-
-    elif workflow_id:
+            lookup_error = e
+    elif shape is status_policy.RequestShape.WORKFLOW_CHANGE:
         try:
             workflow = await workflows_repositories.get_workflow(
                 filters={"project_id": story.project_id, "id": workflow_id},
                 prefetch_related=["statuses"],
             )
         except Workflow.DoesNotExist as e:
-            raise ex.InvalidWorkflowError("The provided workflow is not valid.") from e
+            lookup_error = e
 
-        if workflow.id != story.workflow_id:
-            statuses = list(workflow.statuses.all())  # no query because of prefetch
-            if not statuses:
-                raise ex.WorkflowHasNotStatusesError(
-                    "The provided workflow hasn't any statuses."
-                )
-            else:
-                first_status = statuses[0]
+    # Only touch the prefetched statuses when the workflow actually changes:
+    # the pre-refactor code did the same, and it keeps the no-op path free of
+    # any access to the related manager.
+    if workflow is not None and workflow.id != story.workflow_id:
+        statuses = list(workflow.statuses.all())  # no query because of prefetch
 
-            output.update(
-                workflow=workflow,
-                status=first_status,
-                order=await _calculate_next_order(status_id=first_status.id),
+    plan = status_policy.plan_update(
+        current_workflow_id=story.workflow_id,
+        current_status_id=story.status_id,
+        requested_status_id=status_id,
+        requested_workflow_id=workflow_id,
+        resolved_status=(
+            status_policy.StatusRef(id=status.id, workflow_id=status.workflow_id)
+            if status is not None
+            else None
+        ),
+        resolved_workflow=(
+            status_policy.WorkflowRef(
+                id=workflow.id,
+                project_id=workflow.project_id,
+                statuses=tuple(
+                    status_policy.StatusRef(id=s.id, workflow_id=s.workflow_id)
+                    for s in statuses
+                ),
             )
+            if workflow is not None
+            else None
+        ),
+    )
+
+    if not plan.accepted:
+        _raise_transition_rejection(plan.rejection, cause=lookup_error)
+
+    if plan.workflow_changed:
+        first_status = statuses[0]
+        output.update(workflow=workflow, status=first_status)
+        output.update(order=await _calculate_next_order(status_id=first_status.id))
+    elif plan.status_changed:
+        output.update(
+            status=status, order=await _calculate_next_order(status_id=status.id)
+        )
 
     return output
 

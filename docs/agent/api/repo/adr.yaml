@@ -1,0 +1,57 @@
+schema_version: '1.0'
+artifact: adr
+artifact_id: repo:tenzu-back.adr
+scope:
+  id: scope:repo/tenzu-back
+  kind: repo
+  source: tenzu-back
+  docs_path: docs/agent/api/repo
+status: current
+evidence_mode: observed
+last_validated: '2026-12-02'
+owners:
+  primary: student refactor team (refactor/story-status-policy)
+  source_of_truth: true
+depends_on:
+  artifacts:
+  - repo:tenzu-back.design-issues
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:adr.policy
+  kind: code
+  path: src/stories/stories/status_policy.py
+  symbol: plan_update
+  command: null
+  observation: The decision logic is a pure function over StatusRef/WorkflowRef values.
+  confidence: high
+- id: ev:adr.matrix
+  kind: code
+  path: validation/status_policy_matrix.py
+  symbol: compare
+  command: null
+  observation: Equivalence is demonstrated by a frozen oracle and a mutation-checked decision table.
+  confidence: high
+unknowns: []
+adrs:
+- id: adr:001-pure-status-policy
+  title: Extract story status transitions into a pure policy module
+  status: accepted
+  context: The rules were embedded in an async service with repository calls, making them testable only through
+    mocks and easy to duplicate in create/reorder.
+  decision: Introduce stories.stories.status_policy with classify_request, plan_update and plan_creation. The service
+    resolves rows with the existing filters, delegates the decision, and maps rejections back to the historical
+    exceptions.
+  consequences:
+  - Decision rules are testable without Django or PostgreSQL
+  - A frozen oracle can compare old and new behaviour over a matrix
+  - Repository lookups, filters and exception messages stay byte-identical
+  - The policy trusts resolved rows; database/service filters remain the trust boundary
+  - reorder_stories still has a duplicate rule (documented follow-up)
+  alternatives:
+  - 'keep the inline if/elif and add more mocks (rejected: no executable equivalence)'
+  - 'enforce everything with a DB constraint (rejected: migration risk, worse errors)'
+  - 'introduce a full state machine (rejected: product has no transition graph)'
+  evidence:
+  - ev:adr.policy
+  - ev:adr.matrix

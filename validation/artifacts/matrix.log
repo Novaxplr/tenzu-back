@@ -1,0 +1,35 @@
+reference: commit 97e8d271e478
+case                             result
+-----------------------------------------
+no_change                        ok  expected=accepted actual=accepted
+empty_status_sentinel            ok  expected=accepted actual=accepted
+empty_workflow_sentinel          ok  expected=accepted actual=accepted
+both_empty_sentinels             ok  expected=accepted actual=accepted
+same_status                      ok  expected=accepted actual=accepted
+new_status_same_workflow         ok  expected=accepted actual=accepted
+status_from_other_workflow       ok  expected=invalid_status actual=invalid_status
+status_from_other_project        ok  expected=invalid_status actual=invalid_status
+unknown_status                   ok  expected=invalid_status actual=invalid_status
+same_workflow                    ok  expected=accepted actual=accepted
+workflow_change                  ok  expected=accepted actual=accepted
+workflow_without_statuses        ok  expected=no_statuses actual=no_statuses
+workflow_from_other_project      ok  expected=invalid_workflow actual=invalid_workflow
+unknown_workflow                 ok  expected=invalid_workflow actual=invalid_workflow
+both_ids                         ok  expected=both actual=both
+both_ids_foreign_targets         ok  expected=both actual=both
+empty_status_plus_workflow       ok  expected=accepted actual=accepted
+status_plus_empty_workflow       ok  expected=accepted actual=accepted
+create_in_workflow               ok  expected=accepted actual=accepted
+create_status_of_other_workflow  ok  expected=invalid_status actual=invalid_status
+create_unknown_status            ok  expected=invalid_status actual=invalid_status
+
+mutants (each must be killed):
+  legacy-sentinel-read-as-none: killed by empty_status_sentinel
+  both-ids-accepted: killed by both_ids
+  landing-status-is-last: killed by workflow_change
+  workflow-without-statuses-accepted: killed by workflow_without_statuses
+  same-workflow-treated-as-change: killed by same_workflow
+  same-status-treated-as-change: killed by same_status
+
+21/21 cases match; 6/6 mutants killed
+report: E:\�������-�γ�ѧϰ\2026-12-1\tenzu-back\validation\artifacts\status-policy-baseline.json

@@ -1,0 +1,83 @@
+# Runs the stories contract + regression suite (PostgreSQL) on PRs.
+#
+# This is the reproducible half of the refactor's validation baseline:
+# the pure decision-table tests (test_status_policy.py) and the differential
+# matrix/mutation harness (validation/) run offline; this workflow runs the
+# database-backed contract tests (test_status_api_contract.py,
+# test_status_transition_contract.py) plus the pre-existing stories suite to
+# prove behaviour equivalence against a real PostgreSQL.
+name: stories-tests
+
+on:
+  push:
+    branches:
+      - "refactor/story-status-policy"
+  pull_request:
+
+jobs:
+  test-stories:
+    runs-on: ubuntu-latest
+    container:
+      image: python:3.14-slim-trixie
+    timeout-minutes: 40
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: tenzu
+          POSTGRES_USER: tenzu
+          POSTGRES_PASSWORD: tenzu
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U tenzu -d tenzu"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      TENZU_DEBUG: "True"
+      TENZU_DB__NAME: tenzu
+      TENZU_DB__USER: tenzu
+      TENZU_DB__PASSWORD: tenzu
+      TENZU_DB__HOST: postgres
+      TENZU_DB__PORT: "5432"
+      TENZU_SECRET_KEY: secret
+      TENZU_TOKENS__SIGNING_KEY: secret2
+      TENZU_STORAGE__AWS_STORAGE_BUCKET_NAME: tenzu
+      TENZU_EVENTS__REDIS_HOST: no-host
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: src/scripts/package-lock.json
+
+      - name: Install Node dependencies (BlockNote converter)
+        run: cd src/scripts && npm ci
+
+      - name: Install system dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            build-essential python3-dev \
+            libpq-dev gettext \
+            libcairo2-dev pkg-config \
+            libldap2-dev libsasl2-dev \
+            git
+
+      - name: Install uv
+        run: pip install uv
+
+      - name: Install Python dependencies
+        run: uv pip sync --system buildrun/docker/tenzu/requirements/devel.txt
+
+      - name: Compile translations
+        run: cd src && ./manage.py compilemessages
+
+      - name: Run stories contract + regression tests
+        run: cd src && pytest tests/stories -n 0

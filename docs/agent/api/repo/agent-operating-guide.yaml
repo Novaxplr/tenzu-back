@@ -1,0 +1,76 @@
+schema_version: '1.0'
+artifact: agent_operating_guide
+artifact_id: repo:tenzu-back.agent-guide
+scope:
+  id: scope:repo/tenzu-back
+  kind: repo
+  source: tenzu-back
+  docs_path: docs/agent/api/repo
+status: current
+evidence_mode: observed
+last_validated: '2026-12-02'
+owners:
+  primary: student refactor team (refactor/story-status-policy)
+  source_of_truth: true
+depends_on:
+  artifacts:
+  - repo:tenzu-back.change-guide
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:agent.tests
+  kind: test
+  path: src/tests/stories/stories/test_services.py
+  symbol: null
+  command: null
+  observation: Legacy service tests encode exact repository calls and error messages; they are the compatibility
+    oracle and must not be edited.
+  confidence: high
+- id: ev:agent.policy
+  kind: code
+  path: src/stories/stories/status_policy.py
+  symbol: null
+  command: null
+  observation: The policy module is the only place where a transition decision may be added.
+  confidence: high
+unknowns: []
+rules:
+- id: rule:evidence-first
+  statement: Read the cited files and existing tests before proposing a change; every claim needs a path and symbol.
+  rationale: The assignment penalizes prose-only understanding.
+- id: rule:no-invariant-weakening
+  statement: Never edit invariants.yaml to make a failing change pass; raise an ADR and ask the human.
+  rationale: Invariants are the review contract.
+- id: rule:legacy-tests-frozen
+  statement: Do not modify src/tests/stories/stories/test_services.py or test_api.py in this refactor.
+  rationale: They prove behaviour preservation.
+- id: rule:one-lookup-shape
+  statement: Preserve the exact repository filters and the single-lookup branch structure.
+  rationale: Extra queries change performance and can change DoesNotExist semantics.
+- id: rule:scope-discipline
+  statement: Do not touch reorder_stories, serializers or unrelated apps.
+  rationale: Out-of-scope changes lose marks and reviewability.
+required_workflows:
+- codebase-recon
+- refactor-design
+- refactor-implement
+- risk-fix
+- validate-structured-docs
+validation_expectations:
+  before_change:
+  - legacy story tests pass
+  - matrix PASS
+  after_change:
+  - legacy story tests pass unmodified
+  - policy tests pass
+  - matrix PASS
+  - API contract tests pass in CI
+  human_review:
+  - diff invariants.yaml
+  - check every commit cites an invariant/contract id
+forbidden_shortcuts:
+- editing assertions instead of implementation
+- adding a status/order write to make a no-op test pass
+- catching broad exceptions to hide DoesNotExist
+- rewriting the whole services module
+- adding drive-by formatting or import churn

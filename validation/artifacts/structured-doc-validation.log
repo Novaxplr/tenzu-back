@@ -1,0 +1,18 @@
+OK   repo-inventory.yaml
+OK   project-intent.yaml
+OK   architecture.yaml
+OK   data-model.yaml
+OK   data-flow.yaml
+OK   invariants.yaml
+OK   dependency-rules.yaml
+OK   contracts.yaml
+OK   risk-register.yaml
+OK   testing-strategy.yaml
+OK   validation-baseline.yaml
+OK   design-issues.yaml
+OK   adr.yaml
+OK   change-guide.yaml
+OK   agent-operating-guide.yaml
+OK   scopes.yaml
+
+16/16 artifacts valid

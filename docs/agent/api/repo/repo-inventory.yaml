@@ -1,0 +1,129 @@
+schema_version: '1.0'
+artifact: repo_inventory
+artifact_id: repo:tenzu-back.inventory
+scope:
+  id: scope:repo/tenzu-back
+  kind: repo
+  source: tenzu-back
+  docs_path: docs/agent/api/repo
+status: current
+evidence_mode: observed
+last_validated: '2026-12-02'
+owners:
+  primary: student refactor team (refactor/story-status-policy)
+  source_of_truth: true
+depends_on:
+  artifacts: []
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:inventory.tree
+  kind: directory-listing
+  path: src
+  symbol: null
+  command: null
+  observation: 'Django apps under src/: stories, workflows, projects, users, auth, permissions, memberships, notifications,
+    events, tasksqueue, attachments, comments, feeds, workspaces, import_export; tests in src/tests.'
+  confidence: high
+- id: ev:inventory.pytest
+  kind: config
+  path: src/pytest.ini
+  symbol: addopts
+  command: null
+  observation: pytest uses -vvv --reuse-db --create-db -n logical --ds=tests.settings_test and ignores tests/integration
+    and tests/unit by default.
+  confidence: high
+- id: ev:inventory.settings
+  kind: config
+  path: src/tests/settings_test.py
+  symbol: DATABASES
+  command: null
+  observation: Test settings import configurations.settings; the only configured engine is django.db.backends.postgresql,
+    so the suite requires PostgreSQL.
+  confidence: high
+- id: ev:inventory.install
+  kind: documentation
+  path: INSTALL.md
+  symbol: null
+  command: null
+  observation: INSTALL.md documents Docker + go-task + docker-compose as the supported development path and points
+    secrets at secrets.env.
+  confidence: medium
+unknowns: []
+project:
+  name: tenzu-back
+  repository: https://github.com/BIRU-Scop/tenzu-back
+  revision: 97e8d27
+  language: python
+  framework: Django + django-ninja
+  database: PostgreSQL
+  runtime: ASGI (daphne in development)
+directories:
+- path: src/stories
+  role: 'story aggregate: models, api, services, repositories, events, notifications'
+- path: src/workflows
+  role: workflow and workflow-status aggregate
+- path: src/projects
+  role: project aggregate and membership entry point
+- path: src/users
+  role: user model, serializers, auth-adjacent API
+- path: src/commons
+  role: shared base models, exceptions, ordering and pydantic helpers
+- path: src/tests
+  role: pytest suite, factories and fixtures
+- path: validation
+  role: offline differential harness added by this refactor
+- path: docs/agent/api
+  role: structured agent artifacts (this directory)
+entry_points:
+- path: src/manage.py
+  kind: django-management
+- path: src/configurations/asgi.py
+  kind: asgi-application
+- path: src/configurations/urls.py
+  kind: url-conf
+- path: src/configurations/api.py
+  kind: ninja-api-and-exception-handlers
+commands:
+- id: command:test
+  command: task test
+  cwd: .
+  purpose: full pytest suite in the containerised dev environment
+  notes: Requires Docker and PostgreSQL.
+- id: command:test-story
+  command: pytest src/tests/stories -q
+  cwd: src
+  purpose: story tests only
+  notes: Still uses tests.settings_test and PostgreSQL.
+- id: command:policy-pure
+  command: python -m pytest -c validation/pytest-pure.ini --noconftest src/tests/stories/stories/test_status_policy.py
+  cwd: .
+  purpose: pure policy unit tests, no Django/PostgreSQL
+  notes: Implemented by this refactor.
+- id: command:policy-matrix
+  command: python validation/status_policy_matrix.py
+  cwd: .
+  purpose: differential matrix + mutation check against the frozen 97e8d27 oracle
+  notes: Exit 0 only if every case matches and every mutant is killed.
+external_boundaries:
+- name: postgresql
+  kind: database
+  notes: ArrayField, DateTimeRangeField, SearchVector and ExclusionConstraint prevent SQLite substitution.
+- name: redis
+  kind: cache/channel-layer
+  notes: channels_redis and procrastinate configuration.
+- name: smtp
+  kind: email
+  notes: emails app and MJML templates.
+- name: object-storage
+  kind: attachments
+  notes: attachments app handles uploaded files.
+configs:
+- path: src/configurations/settings.py
+  purpose: base settings
+- path: src/tests/settings_test.py
+  purpose: pytest settings (PostgreSQL, MD5 hasher, in-memory channel layer)
+- path: INSTALL.md
+  purpose: documented local setup
+- path: pytest.ini
+  purpose: pytest configuration at repository root

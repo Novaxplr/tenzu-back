@@ -1,0 +1,525 @@
+{
+  "generated_at": "2026-12-02T05:51:29.130324+00:00",
+  "git_commit": "97e8d271e4787b156a30fd674a5b1052c57a1d7e",
+  "policy_path": "src\\stories\\stories\\status_policy.py",
+  "policy_sha256": "7021fb36fd0187147054cd2e54b36b39d98f85d7a84061d898c272b55e82a278",
+  "reference_path": "validation/reference_status_rules.py",
+  "reference_sha256": "7a0a1146d6f5468d567b60ece84d8b1599be7e370211e4820c24e3df7f55dcd4",
+  "case_count": 21,
+  "failures": 0,
+  "cases": [
+    {
+      "case": "no_change",
+      "request": {
+        "status_id": null,
+        "workflow_id": null
+      },
+      "expected": {
+        "error": null,
+        "message": null,
+        "workflow_written": null,
+        "status_written": null,
+        "order_target": null
+      },
+      "actual": {
+        "error": null,
+        "message": null,
+        "workflow_written": null,
+        "status_written": null,
+        "order_target": null
+      },
+      "match": true,
+      "exception": null
+    },
+    {
+      "case": "empty_status_sentinel",
+      "request": {
+        "status_id": "",
+        "workflow_id": null
+      },
+      "expected": {
+        "error": null,
+        "message": null,
+        "workflow_written": null,
+        "status_written": null,
+        "order_target": null
+      },
+      "actual": {
+        "error": null,
+        "message": null,
+        "workflow_written": null,
+        "status_written": null,
+        "order_target": null
+      },
+      "match": true,
+      "exception": null
+    },
+    {
+      "case": "empty_workflow_sentinel",
+      "request": {
+        "status_id": null,
+        "workflow_id": ""
+      },
+      "expected": {
+        "error": null,
+        "message": null,
+        "workflow_written": null,
+        "status_written": null,
+        "order_target": null
+      },
+      "actual": {
+        "error": null,
+        "message": null,
+        "workflow_written": null,
+        "status_written": null,
+        "order_target": null
+      },
+      "match": true,
+      "exception": null
+    },
+    {
+      "case": "both_empty_sentinels",
+      "request": {
+        "status_id": "",
+        "workflow_id": ""
+      },
+      "expected": {
+        "error": null,
+        "message": null,
+        "workflow_written": null,
+        "status_written": null,
+        "order_target": null
+      },
+      "actual": {
+        "error": null,
+        "message": null,
+        "workflow_written": null,
+        "status_written": null,
+        "order_target": null
+      },
+      "match": true,
+      "exception": null
+    },
+    {
+      "case": "same_status",
+      "request": {
+        "status_id": "00000000-0000-0000-0000-00000000001e",
+        "workflow_id": null
+      },
+      "expected": {
+        "error": null,
+        "message": null,
+        "workflow_written": null,
+        "status_written": null,
+        "order_target": null
+      },
+      "actual": {
+        "error": null,
+        "message": null,
+        "workflow_written": null,
+        "status_written": null,
+        "order_target": null
+      },
+      "match": true,
+      "exception": null
+    },
+    {
+      "case": "new_status_same_workflow",
+      "request": {
+        "status_id": "00000000-0000-0000-0000-00000000001f",
+        "workflow_id": null
+      },
+      "expected": {
+        "error": null,
+        "message": null,
+        "workflow_written": null,
+        "status_written": "00000000-0000-0000-0000-00000000001f",
+        "order_target": "00000000-0000-0000-0000-00000000001f"
+      },
+      "actual": {
+        "error": null,
+        "message": null,
+        "workflow_written": null,
+        "status_written": "00000000-0000-0000-0000-00000000001f",
+        "order_target": "00000000-0000-0000-0000-00000000001f"
+      },
+      "match": true,
+      "exception": null
+    },
+    {
+      "case": "status_from_other_workflow",
+      "request": {
+        "status_id": "00000000-0000-0000-0000-000000000020",
+        "workflow_id": null
+      },
+      "expected": {
+        "error": "invalid_status",
+        "message": "The provided status is not valid.",
+        "workflow_written": null,
+        "status_written": null,
+        "order_target": null
+      },
+      "actual": {
+        "error": "invalid_status",
+        "message": "The provided status is not valid.",
+        "workflow_written": null,
+        "status_written": null,
+        "order_target": null
+      },
+      "match": true,
+      "exception": null
+    },
+    {
+      "case": "status_from_other_project",
+      "request": {
+        "status_id": "00000000-0000-0000-0000-000000000022",
+        "workflow_id": null
+      },
+      "expected": {
+        "error": "invalid_status",
+        "message": "The provided status is not valid.",
+        "workflow_written": null,
+        "status_written": null,
+        "order_target": null
+      },
+      "actual": {
+        "error": "invalid_status",
+        "message": "The provided status is not valid.",
+        "workflow_written": null,
+        "status_written": null,
+        "order_target": null
+      },
+      "match": true,
+      "exception": null
+    },
+    {
+      "case": "unknown_status",
+      "request": {
+        "status_id": "00000000-0000-0000-0000-000000000063",
+        "workflow_id": null
+      },
+      "expected": {
+        "error": "invalid_status",
+        "message": "The provided status is not valid.",
+        "workflow_written": null,
+        "status_written": null,
+        "order_target": null
+      },
+      "actual": {
+        "error": "invalid_status",
+        "message": "The provided status is not valid.",
+        "workflow_written": null,
+        "status_written": null,
+        "order_target": null
+      },
+      "match": true,
+      "exception": null
+    },
+    {
+      "case": "same_workflow",
+      "request": {
+        "status_id": null,
+        "workflow_id": "00000000-0000-0000-0000-000000000014"
+      },
+      "expected": {
+        "error": null,
+        "message": null,
+        "workflow_written": null,
+        "status_written": null,
+        "order_target": null
+      },
+      "actual": {
+        "error": null,
+        "message": null,
+        "workflow_written": null,
+        "status_written": null,
+        "order_target": null
+      },
+      "match": true,
+      "exception": null
+    },
+    {
+      "case": "workflow_change",
+      "request": {
+        "status_id": null,
+        "workflow_id": "00000000-0000-0000-0000-000000000015"
+      },
+      "expected": {
+        "error": null,
+        "message": null,
+        "workflow_written": "00000000-0000-0000-0000-000000000015",
+        "status_written": "00000000-0000-0000-0000-000000000020",
+        "order_target": "00000000-0000-0000-0000-000000000020"
+      },
+      "actual": {
+        "error": null,
+        "message": null,
+        "workflow_written": "00000000-0000-0000-0000-000000000015",
+        "status_written": "00000000-0000-0000-0000-000000000020",
+        "order_target": "00000000-0000-0000-0000-000000000020"
+      },
+      "match": true,
+      "exception": null
+    },
+    {
+      "case": "workflow_without_statuses",
+      "request": {
+        "status_id": null,
+        "workflow_id": "00000000-0000-0000-0000-000000000017"
+      },
+      "expected": {
+        "error": "no_statuses",
+        "message": "The provided workflow hasn't any statuses.",
+        "workflow_written": null,
+        "status_written": null,
+        "order_target": null
+      },
+      "actual": {
+        "error": "no_statuses",
+        "message": "The provided workflow hasn't any statuses.",
+        "workflow_written": null,
+        "status_written": null,
+        "order_target": null
+      },
+      "match": true,
+      "exception": null
+    },
+    {
+      "case": "workflow_from_other_project",
+      "request": {
+        "status_id": null,
+        "workflow_id": "00000000-0000-0000-0000-000000000016"
+      },
+      "expected": {
+        "error": "invalid_workflow",
+        "message": "The provided workflow is not valid.",
+        "workflow_written": null,
+        "status_written": null,
+        "order_target": null
+      },
+      "actual": {
+        "error": "invalid_workflow",
+        "message": "The provided workflow is not valid.",
+        "workflow_written": null,
+        "status_written": null,
+        "order_target": null
+      },
+      "match": true,
+      "exception": null
+    },
+    {
+      "case": "unknown_workflow",
+      "request": {
+        "status_id": null,
+        "workflow_id": "00000000-0000-0000-0000-000000000062"
+      },
+      "expected": {
+        "error": "invalid_workflow",
+        "message": "The provided workflow is not valid.",
+        "workflow_written": null,
+        "status_written": null,
+        "order_target": null
+      },
+      "actual": {
+        "error": "invalid_workflow",
+        "message": "The provided workflow is not valid.",
+        "workflow_written": null,
+        "status_written": null,
+        "order_target": null
+      },
+      "match": true,
+      "exception": null
+    },
+    {
+      "case": "both_ids",
+      "request": {
+        "status_id": "00000000-0000-0000-0000-00000000001f",
+        "workflow_id": "00000000-0000-0000-0000-000000000015"
+      },
+      "expected": {
+        "error": "both",
+        "message": "Can't set workflow_id and status_id at the same time.",
+        "workflow_written": null,
+        "status_written": null,
+        "order_target": null
+      },
+      "actual": {
+        "error": "both",
+        "message": "Can't set workflow_id and status_id at the same time.",
+        "workflow_written": null,
+        "status_written": null,
+        "order_target": null
+      },
+      "match": true,
+      "exception": null
+    },
+    {
+      "case": "both_ids_foreign_targets",
+      "request": {
+        "status_id": "00000000-0000-0000-0000-000000000020",
+        "workflow_id": "00000000-0000-0000-0000-000000000016"
+      },
+      "expected": {
+        "error": "both",
+        "message": "Can't set workflow_id and status_id at the same time.",
+        "workflow_written": null,
+        "status_written": null,
+        "order_target": null
+      },
+      "actual": {
+        "error": "both",
+        "message": "Can't set workflow_id and status_id at the same time.",
+        "workflow_written": null,
+        "status_written": null,
+        "order_target": null
+      },
+      "match": true,
+      "exception": null
+    },
+    {
+      "case": "empty_status_plus_workflow",
+      "request": {
+        "status_id": "",
+        "workflow_id": "00000000-0000-0000-0000-000000000015"
+      },
+      "expected": {
+        "error": null,
+        "message": null,
+        "workflow_written": "00000000-0000-0000-0000-000000000015",
+        "status_written": "00000000-0000-0000-0000-000000000020",
+        "order_target": "00000000-0000-0000-0000-000000000020"
+      },
+      "actual": {
+        "error": null,
+        "message": null,
+        "workflow_written": "00000000-0000-0000-0000-000000000015",
+        "status_written": "00000000-0000-0000-0000-000000000020",
+        "order_target": "00000000-0000-0000-0000-000000000020"
+      },
+      "match": true,
+      "exception": null
+    },
+    {
+      "case": "status_plus_empty_workflow",
+      "request": {
+        "status_id": "00000000-0000-0000-0000-00000000001f",
+        "workflow_id": ""
+      },
+      "expected": {
+        "error": null,
+        "message": null,
+        "workflow_written": null,
+        "status_written": "00000000-0000-0000-0000-00000000001f",
+        "order_target": "00000000-0000-0000-0000-00000000001f"
+      },
+      "actual": {
+        "error": null,
+        "message": null,
+        "workflow_written": null,
+        "status_written": "00000000-0000-0000-0000-00000000001f",
+        "order_target": "00000000-0000-0000-0000-00000000001f"
+      },
+      "match": true,
+      "exception": null
+    },
+    {
+      "case": "create_in_workflow",
+      "expected": {
+        "error": null,
+        "message": null,
+        "workflow_written": null,
+        "status_written": "00000000-0000-0000-0000-00000000001e",
+        "order_target": "00000000-0000-0000-0000-00000000001e"
+      },
+      "actual": {
+        "error": null,
+        "message": null,
+        "workflow_written": null,
+        "status_written": "00000000-0000-0000-0000-00000000001e",
+        "order_target": "00000000-0000-0000-0000-00000000001e"
+      },
+      "match": true
+    },
+    {
+      "case": "create_status_of_other_workflow",
+      "expected": {
+        "error": "invalid_status",
+        "message": "The provided status is not valid.",
+        "workflow_written": null,
+        "status_written": null,
+        "order_target": null
+      },
+      "actual": {
+        "error": "invalid_status",
+        "message": "The provided status is not valid.",
+        "workflow_written": null,
+        "status_written": null,
+        "order_target": null
+      },
+      "match": true
+    },
+    {
+      "case": "create_unknown_status",
+      "expected": {
+        "error": "invalid_status",
+        "message": "The provided status is not valid.",
+        "workflow_written": null,
+        "status_written": null,
+        "order_target": null
+      },
+      "actual": {
+        "error": "invalid_status",
+        "message": "The provided status is not valid.",
+        "workflow_written": null,
+        "status_written": null,
+        "order_target": null
+      },
+      "match": true
+    }
+  ],
+  "mutants": [
+    {
+      "mutant": "legacy-sentinel-read-as-none",
+      "killed": true,
+      "mismatches": 4,
+      "first_mismatch": "empty_status_sentinel",
+      "note": "detected: empty_status_sentinel"
+    },
+    {
+      "mutant": "both-ids-accepted",
+      "killed": true,
+      "mismatches": 2,
+      "first_mismatch": "both_ids",
+      "note": "detected: both_ids"
+    },
+    {
+      "mutant": "landing-status-is-last",
+      "killed": true,
+      "mismatches": 2,
+      "first_mismatch": "workflow_change",
+      "note": "detected: workflow_change"
+    },
+    {
+      "mutant": "workflow-without-statuses-accepted",
+      "killed": true,
+      "mismatches": 1,
+      "first_mismatch": "workflow_without_statuses",
+      "note": "detected: workflow_without_statuses"
+    },
+    {
+      "mutant": "same-workflow-treated-as-change",
+      "killed": true,
+      "mismatches": 1,
+      "first_mismatch": "same_workflow",
+      "note": "detected: same_workflow"
+    },
+    {
+      "mutant": "same-status-treated-as-change",
+      "killed": true,
+      "mismatches": 1,
+      "first_mismatch": "same_status",
+      "note": "detected: same_status"
+    }
+  ],
+  "verdict": "PASS"
+}

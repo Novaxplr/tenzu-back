@@ -1,0 +1,68 @@
+schema_version: '1.0'
+artifact: scopes
+artifact_id: repo:tenzu-back.scopes
+scope:
+  id: scope:repo/tenzu-back
+  kind: repo
+  source: tenzu-back
+  docs_path: docs/agent/api/repo
+status: current
+evidence_mode: observed
+last_validated: '2026-12-02'
+owners:
+  primary: student refactor team (refactor/story-status-policy)
+  source_of_truth: true
+depends_on:
+  artifacts:
+  - repo:tenzu-back.inventory
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:scope.stories
+  kind: code
+  path: src/stories/stories/services/__init__.py
+  symbol: null
+  command: null
+  observation: The story status refactor is confined to src/stories/stories with read-only use of src/workflows.
+  confidence: high
+unknowns: []
+scopes:
+- id: scope:repo/tenzu-back
+  kind: repo
+  path: .
+  docs_path: docs/agent/api/repo
+  description: whole backend
+- id: scope:path/src/stories/stories
+  kind: path
+  path: src/stories/stories
+  docs_path: docs/agent/api/repo
+  description: story aggregate; primary refactor scope
+- id: scope:path/src/workflows
+  kind: path
+  path: src/workflows
+  docs_path: docs/agent/api/repo
+  description: workflow/status definitions; read-only for this refactor
+- id: scope:path/validation
+  kind: path
+  path: validation
+  docs_path: docs/agent/api/repo
+  description: offline differential harness
+routing_rules:
+- path_prefix: src/stories/stories
+  scope: scope:path/src/stories/stories
+  artifacts:
+  - invariants
+  - contracts
+- path_prefix: src/workflows
+  scope: scope:path/src/workflows
+  artifacts:
+  - data-model
+  - dependency-rules
+- path_prefix: validation
+  scope: scope:path/validation
+  artifacts:
+  - validation-baseline
+- path_prefix: src/tests
+  scope: scope:path/src/stories/stories
+  artifacts:
+  - testing-strategy

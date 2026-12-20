@@ -1,0 +1,107 @@
+schema_version: '1.0'
+artifact: data_model
+artifact_id: repo:tenzu-back.data-model
+scope:
+  id: scope:repo/tenzu-back
+  kind: repo
+  source: tenzu-back
+  docs_path: docs/agent/api/repo
+status: current
+evidence_mode: observed
+last_validated: '2026-12-02'
+owners:
+  primary: student refactor team (refactor/story-status-policy)
+  source_of_truth: true
+depends_on:
+  artifacts:
+  - repo:tenzu-back.architecture
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:model.story
+  kind: code
+  path: src/stories/stories/models.py
+  symbol: Story
+  command: null
+  observation: Story has project, workflow and status FKs plus version and order; no database constraint ties status.workflow_id
+    to workflow_id.
+  confidence: high
+- id: ev:model.workflow
+  kind: code
+  path: src/workflows/models.py
+  symbol: Workflow
+  command: null
+  observation: Workflow belongs to a project with a unique (project, slug); WorkflowStatus belongs to a workflow
+    with ordering (workflow, order, name).
+  confidence: high
+- id: ev:model.status
+  kind: code
+  path: src/workflows/models.py
+  symbol: WorkflowStatus
+  command: null
+  observation: WorkflowStatus.workflow is a CASCADE FK with related_name='statuses'; the reverse manager is ordered
+    by order then name.
+  confidence: high
+unknowns: []
+entities:
+- id: entity:story
+  model: stories.Story
+  fields:
+  - id
+  - ref
+  - project
+  - workflow
+  - status
+  - order
+  - version
+  - title
+  - description
+  notes: status is a FK to workflows.WorkflowStatus; coherence with workflow is a service-level invariant.
+- id: entity:workflow
+  model: workflows.Workflow
+  fields:
+  - id
+  - project
+  - name
+  - slug
+  - order
+  notes: unique(project, slug)
+- id: entity:workflow-status
+  model: workflows.WorkflowStatus
+  fields:
+  - id
+  - workflow
+  - name
+  - color
+  - order
+  notes: ordered by (workflow, order, name); first row is the landing status
+lifecycles:
+- entity: story
+  states: workflow statuses (no dedicated state column)
+  transitions: any status of the story's current workflow; moving workflow lands on its first status
+  guards:
+  - single target per request
+  - status must match the workflow filter
+  - target workflow must be in the same project and have statuses
+  evidence:
+  - ev:model.story
+serialized_formats:
+- name: StoryDetailSerializer
+  format: pydantic schema returned by the API
+  fields:
+  - id
+  - ref
+  - title
+  - description
+  - workflow
+  - status
+  - order
+  - version
+  notes: IDs are base64-encoded UUIDs (B64UUID).
+- name: error envelope
+  format: JSON
+  fields:
+  - error.code
+  - error.detail
+  - error.msg
+  notes: service errors use code=bad-request and a kebab-case class name in detail.
