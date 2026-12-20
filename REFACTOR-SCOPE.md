@@ -30,6 +30,7 @@
    - `test_status_api_contract.py`：7 个 HTTP 契约/不变量测试（`django_db`，CI 运行）。
 4. 新增 `validation/`：冻结基线规则的参照实现、21 例差分矩阵、6 个变异体、可复现日志与 JSON 报告。
 5. 新增 `docs/agent/api/repo/*.yaml` 与 `docs/agent/api/REVISION-NOTES.md`。
+6. 新增 `.github/workflows/tests.yml`：本地无 Docker/PostgreSQL，用它为 `django_db` 契约测试提供真实 PostgreSQL 的 CI 入口（验证基础设施，非生产代码变更）。
 
 ## 3. 不修改什么
 
